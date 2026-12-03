@@ -541,7 +541,13 @@ def serve_landing():
 @app.get("/app.html")
 def serve_app():
     return FileResponse("app.html")
+@app.get("/profile.html")
+def serve_profile():
+    return FileResponse("profile.html")
 
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)
 
 # --- AUTH & PROFILE ---
 @app.post("/api/auth/register")

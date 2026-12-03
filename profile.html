@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Моят профил — Vozia</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .prof-topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .prof-topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .prof-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    .prof-brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+    .prof-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .prof-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .prof-btn-ghost {
+      background: #ffffff;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    .prof-btn-ghost:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+    .prof-btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.24);
+    }
+    .prof-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.32);
+    }
+    .prof-btn-danger {
+      background: #fef2f2;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+    .prof-btn-danger:hover {
+      background: #fee2e2;
+    }
+    .prof-container {
+      max-width: 1140px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+    }
+    .prof-hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.35);
+      margin-bottom: 24px;
+    }
+    .prof-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .prof-avatar-xl {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #10b981, #34d399);
+      color: #064e3b;
+      font-size: 1.8rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+    .prof-pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .prof-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ecfdf5;
+    }
+    .prof-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(112px, 1fr));
+      gap: 12px;
+    }
+    .prof-stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: center;
+    }
+    .prof-stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+    .prof-stat-lbl {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+    .prof-main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .prof-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      margin-bottom: 22px;
+    }
+    .prof-card h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: #0f172a;
+    }
+    .prof-card-sub {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin: 0 0 20px;
+    }
+    /* Стилизация на формата */
+    .prof-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .prof-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .prof-form-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .prof-input,
+    .prof-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .prof-input::placeholder,
+    .prof-textarea::placeholder {
+      color: #94a3b8;
+    }
+    .prof-input:hover,
+    .prof-textarea:hover {
+      border-color: #cbd5e1;
+    }
+    .prof-input:focus,
+    .prof-textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #10b981;
+      box-shadow: 0 0 0 3.5px rgba(16, 185, 129, 0.16);
+    }
+    .prof-textarea {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.5;
+    }
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .vibe-item {
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: inherit;
+    }
+    .vibe-item:hover {
+      border-color: #10b981;
+      background: #ecfdf5;
+      transform: translateY(-1px);
+    }
+    .vibe-item.active {
+      border-color: #a7f3d0;
+      background: #f0fdf4;
+    }
+    .vibe-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .vibe-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .verify-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .verify-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.88rem;
+    }
+    .badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .ach-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+    .ach-badge.earned {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+    .mini-trip-item {
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    @media (max-width: 860px) {
+      .prof-main-grid {
+        grid-template-columns: 1fr;
+      }
+      .prof-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+      }
+    }
+    @media (max-width: 580px) {
+      .prof-form-row,
+      .vibe-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="prof-topbar">
+    <div class="prof-topbar-inner">
+      <a href="index.html" class="prof-brand">
+        <span class="prof-brand-logo">V</span>
+        <span>Vozia</span>
+      </a>
+      <div class="prof-nav-actions">
+        <a href="index.html" class="prof-btn prof-btn-ghost">← Начало</a>
+        <a href="app.html" class="prof-btn prof-btn-primary">Към приложението</a>
+        <button type="button" id="prof-page-logout" class="prof-btn prof-btn-danger">Изход</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="prof-container">
+    <section class="prof-hero">
+      <div class="prof-hero-left">
+        <div class="prof-avatar-xl" id="pp-avatar">V</div>
+        <div>
+          <div style="font-size:0.84rem; color:#6ee7b7; font-weight:700;" id="pp-username">@user</div>
+          <h1 style="margin:2px 0 0; font-size:1.65rem; font-weight:800;" id="pp-name">Зареждане...</h1>
+          <div class="prof-pill-row">
+            <span class="prof-pill" id="pp-role">✓ Верифициран профил</span>
+            <span class="prof-pill">⭐ 4.96 рейтинг</span>
+            <span class="prof-pill" id="pp-car-pill">🚘 Без добавен автомобил</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prof-stats-grid">
+        <div class="prof-stat-box">
+          <div class="prof-stat-val" id="pp-stat-bookings">0</div>
+          <div class="prof-stat-lbl">Резервации</div>
+        </div>
+        <div class="prof-stat-box">
+          <div class="prof-stat-val" id="pp-stat-rides">0</div>
+          <div class="prof-stat-lbl">Публикувани</div>
+        </div>
+        <div class="prof-stat-box">
+          <div class="prof-stat-val" id="pp-stat-km">0 км</div>
+          <div class="prof-stat-lbl">Споделен път</div>
+        </div>
+        <div class="prof-stat-box">
+          <div class="prof-stat-val" id="pp-stat-co2">0 кг</div>
+          <div class="prof-stat-lbl">Спестен CO₂</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="prof-main-grid">
+      <div>
+        <div class="prof-card">
+          <h2>Лични данни и автомобил</h2>
+          <p class="prof-card-sub">Тези данни се виждат от другите пътуващи при резервация или чат.</p>
+
+          <form id="pp-edit-form">
+            <div class="prof-form-row">
+              <div class="prof-form-group">
+                <label for="pp-input-name">Име и фамилия</label>
+                <input type="text" id="pp-input-name" class="prof-input" required />
+              </div>
+              <div class="prof-form-group">
+                <label for="pp-input-phone">Телефон за връзка</label>
+                <input type="text" id="pp-input-phone" class="prof-input" placeholder="+359 88 ..." />
+              </div>
+            </div>
+
+            <div class="prof-form-group">
+              <label for="pp-input-car">Автомобил (марка, модел, цвят)</label>
+              <input type="text" id="pp-input-car" class="prof-input" placeholder="напр. VW Golf 7 · Сив металик" />
+            </div>
+
+            <div class="prof-form-group">
+              <label for="pp-input-bio">Кратко представяне (Био)</label>
+              <textarea id="pp-input-bio" class="prof-textarea" rows="3" placeholder="Пътувам често между София и морето. Обичам точните хора и хубавата музика."></textarea>
+            </div>
+
+            <button type="submit" class="prof-btn prof-btn-primary" style="padding:11px 22px; font-size:0.94rem;">
+              Запази промените
+            </button>
+          </form>
+        </div>
+
+        <div class="prof-card">
+          <h2>Пътнически навици (Vibe в колата)</h2>
+          <p class="prof-card-sub">Кликни върху плочка, за да смениш предпочитанието си за пътуване.</p>
+          <div class="vibe-grid" id="pp-vibe-grid"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="prof-card">
+          <h2>Сигурност и верификация</h2>
+          <p class="prof-card-sub">Потвърдените профили получават до 3 пъти повече резервации.</p>
+          <div class="verify-list">
+            <div class="verify-row">
+              <span>🛡️ Идентичност във Vozia</span>
+              <strong style="color:#059669;">✓ Потвърдена</strong>
+            </div>
+            <div class="verify-row">
+              <span>📱 Телефонен номер</span>
+              <strong id="pp-verify-phone" style="color:#059669;">✓ Потвърден</strong>
+            </div>
+            <div class="verify-row">
+              <span>🚘 Регистриран автомобил</span>
+              <strong id="pp-verify-car" style="color:#64748b;">Не е добавен</strong>
+            </div>
+          </div>
+
+          <div style="margin-top:18px; font-size:0.84rem; font-weight:700; color:#334155;">Постижения и значки</div>
+          <div class="badges-wrap" id="pp-badges-wrap"></div>
+        </div>
+
+        <div class="prof-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 style="margin:0;">Последна активност</h2>
+            <a href="app.html" style="font-size:0.84rem; font-weight:700; color:#059669; text-decoration:none;">Всички →</a>
+          </div>
+          <div id="pp-recent-trips"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>
