@@ -1,0 +1,57 @@
+[project]
+name = "petuvai-backend"
+version = "0.1.0"
+description = "FastAPI бекенд на ПътУвай"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.34",
+  "pydantic[email]>=2.10",
+  "pydantic-settings>=2.7",
+  "psycopg[binary]>=3.2",
+  "psycopg-pool>=3.2",
+  "pyjwt[crypto]>=2.10",
+  "httpx>=0.28",
+  "shapely>=2.0",
+  "pyproj>=3.7",
+  "pygeohash>=1.2",
+  "polyline>=2.0",
+  "slowapi>=0.1.9",
+  "tzdata>=2025.1",
+  "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.25",
+  "ruff>=0.9",
+  "mypy>=1.14",
+  "pgserver>=0.1.4",  # Postgres за `pytest --postgres`
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # кирилицата не е грешка
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path", "fastapi.Body"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pgserver.*", "shapely.*", "pyproj.*", "polyline.*", "pygeohash.*", "slowapi.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]

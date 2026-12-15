@@ -1,0 +1,22 @@
+# Vercel Hobby позволява cron само веднъж на ден. Напомнянията 2 часа преди
+# тръгване и изтичането на заявки искат по-често изпълнение.
+# Задайте в GitHub: variable APP_URL и secret CRON_SECRET.
+# На Vercel Pro този файл не е нужен: сменете schedule във vercel.json на "*/15 * * * *".
+name: cron
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  run:
+    if: vars.APP_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Изпълни периодичните задачи
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: curl -fsS -m 60 -X POST -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/internal/cron/all"

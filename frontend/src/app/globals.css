@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Основните цветове се сменят само тук. */
+:root {
+  --background: #f7f9f9;
+  --foreground: #102a2a;
+  --card: #ffffff;
+  --muted: #eef2f2;
+  --muted-foreground: #4b6262;
+  --border: #d7e0e0;
+  --input: #b9c8c8;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --ring: #0d9488;
+}
+
+.dark {
+  --background: #0b1414;
+  --foreground: #e6f1f0;
+  --card: #122020;
+  --muted: #1a2b2b;
+  --muted-foreground: #9fb8b6;
+  --border: #274040;
+  --input: #3a5757;
+  --primary: #2dd4bf;
+  --primary-foreground: #05201d;
+  --destructive: #f87171;
+  --destructive-foreground: #2b0707;
+  --ring: #2dd4bf;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

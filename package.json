@@ -1,0 +1,8 @@
+{
+  "name": "petuvai",
+  "private": true,
+  "scripts": {
+    "dev": "npx -y vercel@latest dev -L",
+    "db:push": "npx -y supabase@latest db push"
+  }
+}

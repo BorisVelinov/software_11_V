@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+
+import { contentMetadata, ContentPage } from "@/components/layout/content-page";
+
+export function generateMetadata(): Promise<Metadata> {
+  return contentMetadata("privacy");
+}
+
+export default function Page() {
+  return <ContentPage page="privacy" />;
+}

@@ -1,0 +1,5770 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ПътУвай API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/me": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Get Me",
+        "operationId": "get_me_api_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Update Me",
+        "operationId": "update_me_api_me_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Delete Me",
+        "operationId": "delete_me_api_me_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/vehicles": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "summary": "List Vehicles",
+        "operationId": "list_vehicles_api_me_vehicles_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Vehicle"
+                  },
+                  "type": "array",
+                  "title": "Response List Vehicles Api Me Vehicles Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Add Vehicle",
+        "operationId": "add_vehicle_api_me_vehicles_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VehicleInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vehicle"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/vehicles/{vehicle_id}": {
+      "put": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Edit Vehicle",
+        "operationId": "edit_vehicle_api_me_vehicles__vehicle_id__put",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Vehicle Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VehicleInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vehicle"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Remove Vehicle",
+        "operationId": "remove_vehicle_api_me_vehicles__vehicle_id__delete",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Vehicle Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{user_id}": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Profile",
+        "operationId": "profile_api_users__user_id__get",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicProfile"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{user_id}/block": {
+      "post": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Block",
+        "operationId": "block_api_users__user_id__block_post",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Unblock",
+        "operationId": "unblock_api_users__user_id__block_delete",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/geocode": {
+      "get": {
+        "tags": [
+          "geo"
+        ],
+        "summary": "Geocode",
+        "operationId": "geocode_api_geocode_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 120,
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressHintsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/geocode/resolve": {
+      "get": {
+        "tags": [
+          "geo"
+        ],
+        "summary": "Resolve Place",
+        "operationId": "resolve_place_api_geocode_resolve_get",
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "title": "Text"
+            }
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000,
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceSuggestion"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/geocode/reverse": {
+      "get": {
+        "tags": [
+          "geo"
+        ],
+        "summary": "Reverse Geocode",
+        "operationId": "reverse_geocode_api_geocode_reverse_get",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 44.25,
+              "minimum": 41.2,
+              "title": "Lat"
+            }
+          },
+          {
+            "name": "lng",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 28.7,
+              "minimum": 22.3,
+              "title": "Lng"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeocodeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/route": {
+      "post": {
+        "tags": [
+          "geo"
+        ],
+        "summary": "Route Line",
+        "description": "Само линията между точки, за визуализация.",
+        "operationId": "route_line_api_route_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/StopInput"
+                },
+                "type": "array",
+                "title": "Stops"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RouteLineResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/route/preview": {
+      "post": {
+        "tags": [
+          "trips"
+        ],
+        "summary": "Preview Route",
+        "operationId": "preview_route_api_route_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoutePreviewResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trips": {
+      "post": {
+        "tags": [
+          "trips"
+        ],
+        "summary": "Create Trip",
+        "operationId": "create_trip_api_trips_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "trips"
+        ],
+        "summary": "Upcoming Trips",
+        "operationId": "upcoming_trips_api_trips_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripList"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trips/popular": {
+      "get": {
+        "tags": [
+          "trips"
+        ],
+        "summary": "Popular Routes",
+        "operationId": "popular_routes_api_trips_popular_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PopularRoutes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my-trips": {
+      "get": {
+        "tags": [
+          "trips"
+        ],
+        "summary": "My Trips",
+        "operationId": "my_trips_api_my_trips_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyTrips"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trips/{trip_id}": {
+      "get": {
+        "tags": [
+          "trips"
+        ],
+        "summary": "Trip Detail",
+        "operationId": "trip_detail_api_trips__trip_id__get",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "trips"
+        ],
+        "summary": "Update Trip",
+        "operationId": "update_trip_api_trips__trip_id__patch",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Trip"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trips/{trip_id}/private": {
+      "get": {
+        "tags": [
+          "trips"
+        ],
+        "summary": "Trip Private",
+        "operationId": "trip_private_api_trips__trip_id__private_get",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripPrivate"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trips/{trip_id}/cancel": {
+      "post": {
+        "tags": [
+          "trips"
+        ],
+        "summary": "Cancel Trip",
+        "operationId": "cancel_trip_api_trips__trip_id__cancel_post",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "tags": [
+          "search"
+        ],
+        "summary": "Search",
+        "operationId": "search_api_search_get",
+        "parameters": [
+          {
+            "name": "from_lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 44.25,
+              "minimum": 41.2,
+              "title": "From Lat"
+            }
+          },
+          {
+            "name": "from_lng",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 28.7,
+              "minimum": 22.3,
+              "title": "From Lng"
+            }
+          },
+          {
+            "name": "to_lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 44.25,
+              "minimum": 41.2,
+              "title": "To Lat"
+            }
+          },
+          {
+            "name": "to_lng",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 28.7,
+              "minimum": 22.3,
+              "title": "To Lng"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          },
+          {
+            "name": "seats",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "title": "Seats"
+            }
+          },
+          {
+            "name": "radius_km",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Radius Km"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortBy",
+              "default": "departure"
+            }
+          },
+          {
+            "name": "instant_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Instant Only"
+            }
+          },
+          {
+            "name": "max_two_back",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Max Two Back"
+            }
+          },
+          {
+            "name": "no_smoking",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "No Smoking"
+            }
+          },
+          {
+            "name": "pets_allowed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Pets Allowed"
+            }
+          },
+          {
+            "name": "verified_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Verified Only"
+            }
+          },
+          {
+            "name": "hour_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hour From"
+            }
+          },
+          {
+            "name": "hour_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hour To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/saved-searches": {
+      "get": {
+        "tags": [
+          "search"
+        ],
+        "summary": "List Saved",
+        "operationId": "list_saved_api_saved_searches_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedSearchList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "search"
+        ],
+        "summary": "Create Saved",
+        "operationId": "create_saved_api_saved_searches_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavedSearchInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedSearch"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/saved-searches/{search_id}": {
+      "delete": {
+        "tags": [
+          "search"
+        ],
+        "summary": "Delete Saved",
+        "operationId": "delete_saved_api_saved_searches__search_id__delete",
+        "parameters": [
+          {
+            "name": "search_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Search Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bookings": {
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Create Booking",
+        "operationId": "create_booking_api_bookings_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bookings/{booking_id}/accept": {
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Accept",
+        "operationId": "accept_api_bookings__booking_id__accept_post",
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Booking Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bookings/{booking_id}/reject": {
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Reject",
+        "operationId": "reject_api_bookings__booking_id__reject_post",
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Booking Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bookings/{booking_id}/cancel": {
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Cancel",
+        "operationId": "cancel_api_bookings__booking_id__cancel_post",
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Booking Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bookings/{booking_id}/price": {
+      "patch": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Change Price",
+        "operationId": "change_price_api_bookings__booking_id__price_patch",
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Booking Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceChange"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bookings/{booking_id}/price/accept": {
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Accept Price",
+        "operationId": "accept_price_api_bookings__booking_id__price_accept_post",
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Booking Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bookings/{booking_id}/price/reject": {
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Reject Price",
+        "operationId": "reject_price_api_bookings__booking_id__price_reject_post",
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Booking Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bookings/{booking_id}/no-show": {
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "No Show",
+        "operationId": "no_show_api_bookings__booking_id__no_show_post",
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Booking Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conversations": {
+      "post": {
+        "tags": [
+          "social"
+        ],
+        "summary": "Open Conversation",
+        "operationId": "open_conversation_api_conversations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConversationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conversations/{conversation_id}/messages": {
+      "post": {
+        "tags": [
+          "social"
+        ],
+        "summary": "Send Message",
+        "operationId": "send_message_api_conversations__conversation_id__messages_post",
+        "parameters": [
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Conversation Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conversations/{conversation_id}/read": {
+      "post": {
+        "tags": [
+          "social"
+        ],
+        "summary": "Read Conversation",
+        "operationId": "read_conversation_api_conversations__conversation_id__read_post",
+        "parameters": [
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Conversation Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notifications/read-all": {
+      "post": {
+        "tags": [
+          "social"
+        ],
+        "summary": "Read All Notifications",
+        "operationId": "read_all_notifications_api_notifications_read_all_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notifications/{notification_id}/read": {
+      "post": {
+        "tags": [
+          "social"
+        ],
+        "summary": "Read Notification",
+        "operationId": "read_notification_api_notifications__notification_id__read_post",
+        "parameters": [
+          {
+            "name": "notification_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Notification Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews/pending": {
+      "get": {
+        "tags": [
+          "social"
+        ],
+        "summary": "Pending Reviews",
+        "operationId": "pending_reviews_api_reviews_pending_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PendingReviews"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews": {
+      "post": {
+        "tags": [
+          "social"
+        ],
+        "summary": "Create Review",
+        "operationId": "create_review_api_reviews_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reports": {
+      "post": {
+        "tags": [
+          "social"
+        ],
+        "summary": "Create Report",
+        "operationId": "create_report_api_reports_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/stats": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Stats",
+        "operationId": "stats_api_admin_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStats"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/reports": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Reports",
+        "operationId": "reports_api_admin_reports_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ReportStatus",
+              "default": "open"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportList"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/reports/{report_id}": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Update Report",
+        "operationId": "update_report_api_admin_reports__report_id__patch",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Report Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/trips/{trip_id}": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Moderate Trip",
+        "operationId": "moderate_trip_api_admin_trips__trip_id__patch",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Visibility"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/users/{user_id}": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Moderate User",
+        "operationId": "moderate_user_api_admin_users__user_id__patch",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Disabled"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/config": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get Config",
+        "operationId": "get_config_api_admin_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppConfig-Output"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Save Config",
+        "operationId": "save_config_api_admin_config_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppConfig-Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppConfig-Output"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddressHint": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "magicKey": {
+            "type": "string",
+            "title": "Magickey"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "magicKey"
+        ],
+        "title": "AddressHint",
+        "description": "Подсказка при писане; координатите идват от /geocode/resolve след избор."
+      },
+      "AddressHintsResponse": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/AddressHint"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "title": "AddressHintsResponse"
+      },
+      "AdminStats": {
+        "properties": {
+          "users": {
+            "type": "integer",
+            "title": "Users"
+          },
+          "trips": {
+            "type": "integer",
+            "title": "Trips"
+          },
+          "bookings": {
+            "type": "integer",
+            "title": "Bookings"
+          },
+          "openReports": {
+            "type": "integer",
+            "title": "Openreports"
+          },
+          "topRoutes": {
+            "items": {
+              "$ref": "#/components/schemas/PopularRoute"
+            },
+            "type": "array",
+            "title": "Toproutes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "users",
+          "trips",
+          "bookings",
+          "openReports",
+          "topRoutes"
+        ],
+        "title": "AdminStats"
+      },
+      "AppConfig-Input": {
+        "properties": {
+          "fuelPricePerLiter": {
+            "type": "number",
+            "maximum": 10.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Fuelpriceperliter",
+            "default": 1.4
+          },
+          "defaultConsumption": {
+            "type": "number",
+            "maximum": 30.0,
+            "minimum": 2.0,
+            "title": "Defaultconsumption",
+            "default": 7.0
+          },
+          "priceCapMultiplier": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Pricecapmultiplier",
+            "default": 2.0
+          },
+          "defaultRadiusKm": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Defaultradiuskm",
+            "default": 10
+          }
+        },
+        "type": "object",
+        "title": "AppConfig"
+      },
+      "AppConfig-Output": {
+        "properties": {
+          "fuelPricePerLiter": {
+            "type": "number",
+            "maximum": 10.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Fuelpriceperliter",
+            "default": 1.4
+          },
+          "defaultConsumption": {
+            "type": "number",
+            "maximum": 30.0,
+            "minimum": 2.0,
+            "title": "Defaultconsumption",
+            "default": 7.0
+          },
+          "priceCapMultiplier": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Pricecapmultiplier",
+            "default": 2.0
+          },
+          "defaultRadiusKm": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Defaultradiuskm",
+            "default": 10
+          }
+        },
+        "type": "object",
+        "required": [
+          "fuelPricePerLiter",
+          "defaultConsumption",
+          "priceCapMultiplier",
+          "defaultRadiusKm"
+        ],
+        "title": "AppConfig"
+      },
+      "Badges": {
+        "properties": {
+          "email": {
+            "type": "boolean",
+            "title": "Email"
+          },
+          "phone": {
+            "type": "boolean",
+            "title": "Phone"
+          },
+          "photo": {
+            "type": "boolean",
+            "title": "Photo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "phone",
+          "photo"
+        ],
+        "title": "Badges"
+      },
+      "Booking": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "default": ""
+          },
+          "tripId": {
+            "type": "string",
+            "title": "Tripid"
+          },
+          "passengerId": {
+            "type": "string",
+            "title": "Passengerid"
+          },
+          "driverId": {
+            "type": "string",
+            "title": "Driverid"
+          },
+          "passengerName": {
+            "type": "string",
+            "title": "Passengername",
+            "default": ""
+          },
+          "passengerPhotoURL": {
+            "type": "string",
+            "title": "Passengerphotourl",
+            "default": ""
+          },
+          "fromStopIndex": {
+            "type": "integer",
+            "title": "Fromstopindex"
+          },
+          "toStopIndex": {
+            "type": "integer",
+            "title": "Tostopindex"
+          },
+          "seats": {
+            "type": "integer",
+            "title": "Seats"
+          },
+          "priceCents": {
+            "type": "integer",
+            "title": "Pricecents"
+          },
+          "originalPriceCents": {
+            "type": "integer",
+            "title": "Originalpricecents"
+          },
+          "priceChangePending": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricechangepending"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BookingStatus",
+            "default": "pending"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          },
+          "expired": {
+            "type": "boolean",
+            "title": "Expired",
+            "default": false
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiresat"
+          },
+          "departureAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departureat"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "tripId",
+          "passengerId",
+          "driverId",
+          "passengerName",
+          "passengerPhotoURL",
+          "fromStopIndex",
+          "toStopIndex",
+          "seats",
+          "priceCents",
+          "originalPriceCents",
+          "priceChangePending",
+          "status",
+          "note",
+          "expired",
+          "expiresAt",
+          "departureAt",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "Booking"
+      },
+      "BookingCreate": {
+        "properties": {
+          "tripId": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Tripid"
+          },
+          "fromStopIndex": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Fromstopindex"
+          },
+          "toStopIndex": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Tostopindex"
+          },
+          "seats": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Seats",
+            "default": 1
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Note",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "tripId",
+          "fromStopIndex",
+          "toStopIndex"
+        ],
+        "title": "BookingCreate"
+      },
+      "BookingMode": {
+        "type": "string",
+        "enum": [
+          "instant",
+          "manual"
+        ],
+        "title": "BookingMode"
+      },
+      "BookingStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "accepted",
+          "rejected",
+          "cancelled_by_passenger",
+          "cancelled_by_driver",
+          "completed",
+          "no_show"
+        ],
+        "title": "BookingStatus"
+      },
+      "BookingWithTrip": {
+        "properties": {
+          "booking": {
+            "$ref": "#/components/schemas/Booking"
+          },
+          "trip": {
+            "$ref": "#/components/schemas/Trip"
+          }
+        },
+        "type": "object",
+        "required": [
+          "booking",
+          "trip"
+        ],
+        "title": "BookingWithTrip"
+      },
+      "Chattiness": {
+        "type": "string",
+        "enum": [
+          "quiet",
+          "normal",
+          "chatty"
+        ],
+        "title": "Chattiness"
+      },
+      "Contact": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "name",
+          "phone"
+        ],
+        "title": "Contact"
+      },
+      "ConversationCreate": {
+        "properties": {
+          "tripId": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Tripid"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ConversationType",
+            "default": "direct"
+          },
+          "otherUserId": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Otheruserid",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "tripId"
+        ],
+        "title": "ConversationCreate"
+      },
+      "ConversationCreated": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "ConversationCreated"
+      },
+      "ConversationType": {
+        "type": "string",
+        "enum": [
+          "direct",
+          "group"
+        ],
+        "title": "ConversationType"
+      },
+      "Disabled": {
+        "properties": {
+          "disabled": {
+            "type": "boolean",
+            "title": "Disabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "disabled"
+        ],
+        "title": "Disabled"
+      },
+      "DriverSnapshot": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "photoURL": {
+            "type": "string",
+            "title": "Photourl",
+            "default": ""
+          },
+          "rating": {
+            "type": "number",
+            "title": "Rating",
+            "default": 0
+          },
+          "ratingCount": {
+            "type": "integer",
+            "title": "Ratingcount",
+            "default": 0
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "photoURL",
+          "rating",
+          "ratingCount",
+          "verified"
+        ],
+        "title": "DriverSnapshot"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "GeocodeResponse": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceSuggestion"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "title": "GeocodeResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Leg": {
+        "properties": {
+          "distanceKm": {
+            "type": "number",
+            "title": "Distancekm"
+          },
+          "durationMin": {
+            "type": "number",
+            "title": "Durationmin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "distanceKm",
+          "durationMin"
+        ],
+        "title": "Leg"
+      },
+      "LuggageSize": {
+        "type": "string",
+        "enum": [
+          "small",
+          "medium",
+          "large"
+        ],
+        "title": "LuggageSize"
+      },
+      "Me": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "default": ""
+          },
+          "displayName": {
+            "type": "string",
+            "title": "Displayname",
+            "default": ""
+          },
+          "photoURL": {
+            "type": "string",
+            "title": "Photourl",
+            "default": ""
+          },
+          "email": {
+            "type": "string",
+            "title": "Email",
+            "default": ""
+          },
+          "emailVerified": {
+            "type": "boolean",
+            "title": "Emailverified",
+            "default": false
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone",
+            "default": ""
+          },
+          "phoneVerified": {
+            "type": "boolean",
+            "title": "Phoneverified",
+            "default": false
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "default": ""
+          },
+          "bio": {
+            "type": "string",
+            "title": "Bio",
+            "default": ""
+          },
+          "birthYear": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Birthyear"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences-Output"
+          },
+          "ratingAsDriver": {
+            "$ref": "#/components/schemas/Rating"
+          },
+          "ratingAsPassenger": {
+            "$ref": "#/components/schemas/Rating"
+          },
+          "tripsCompleted": {
+            "type": "integer",
+            "title": "Tripscompleted",
+            "default": 0
+          },
+          "lateCancellations": {
+            "type": "integer",
+            "title": "Latecancellations",
+            "default": 0
+          },
+          "cancellationRate": {
+            "type": "number",
+            "title": "Cancellationrate",
+            "default": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "blockedUserIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blockeduserids"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "default": "user"
+          },
+          "disabled": {
+            "type": "boolean",
+            "title": "Disabled",
+            "default": false
+          },
+          "onboarded": {
+            "type": "boolean",
+            "title": "Onboarded",
+            "default": false
+          },
+          "isAdmin": {
+            "type": "boolean",
+            "title": "Isadmin",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "displayName",
+          "photoURL",
+          "email",
+          "emailVerified",
+          "phone",
+          "phoneVerified",
+          "city",
+          "bio",
+          "birthYear",
+          "languages",
+          "preferences",
+          "ratingAsDriver",
+          "ratingAsPassenger",
+          "tripsCompleted",
+          "lateCancellations",
+          "cancellationRate",
+          "createdAt",
+          "blockedUserIds",
+          "role",
+          "disabled",
+          "onboarded",
+          "isAdmin"
+        ],
+        "title": "Me"
+      },
+      "Message": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "default": ""
+          },
+          "senderId": {
+            "type": "string",
+            "title": "Senderid"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "readBy": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Readby"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "senderId",
+          "text",
+          "createdAt",
+          "readBy"
+        ],
+        "title": "Message"
+      },
+      "MessageCreate": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "MessageCreate"
+      },
+      "MyTrips": {
+        "properties": {
+          "asDriver": {
+            "items": {
+              "$ref": "#/components/schemas/Trip"
+            },
+            "type": "array",
+            "title": "Asdriver"
+          },
+          "asPassenger": {
+            "items": {
+              "$ref": "#/components/schemas/BookingWithTrip"
+            },
+            "type": "array",
+            "title": "Aspassenger"
+          },
+          "driverBookings": {
+            "items": {
+              "$ref": "#/components/schemas/Booking"
+            },
+            "type": "array",
+            "title": "Driverbookings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asDriver",
+          "asPassenger",
+          "driverBookings"
+        ],
+        "title": "MyTrips"
+      },
+      "Ok": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "title": "Ok"
+      },
+      "PendingReview": {
+        "properties": {
+          "bookingId": {
+            "type": "string",
+            "title": "Bookingid"
+          },
+          "tripId": {
+            "type": "string",
+            "title": "Tripid"
+          },
+          "targetId": {
+            "type": "string",
+            "title": "Targetid"
+          },
+          "targetName": {
+            "type": "string",
+            "title": "Targetname"
+          },
+          "role": {
+            "$ref": "#/components/schemas/ReviewRole"
+          },
+          "originCity": {
+            "type": "string",
+            "title": "Origincity"
+          },
+          "destinationCity": {
+            "type": "string",
+            "title": "Destinationcity"
+          },
+          "departureAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departureat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bookingId",
+          "tripId",
+          "targetId",
+          "targetName",
+          "role",
+          "originCity",
+          "destinationCity",
+          "departureAt"
+        ],
+        "title": "PendingReview"
+      },
+      "PendingReviews": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PendingReview"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "PendingReviews"
+      },
+      "Place-Input": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "maximum": 44.25,
+            "minimum": 41.2,
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "maximum": 28.7,
+            "minimum": 22.3,
+            "title": "Lng"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "placeId": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Placeid",
+            "default": ""
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "City",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "lat",
+          "lng",
+          "name"
+        ],
+        "title": "Place"
+      },
+      "Place-Output": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "maximum": 44.25,
+            "minimum": 41.2,
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "maximum": 28.7,
+            "minimum": 22.3,
+            "title": "Lng"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "placeId": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Placeid",
+            "default": ""
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "City",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "lat",
+          "lng",
+          "name",
+          "placeId",
+          "city"
+        ],
+        "title": "Place"
+      },
+      "PlaceSuggestion": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "fullName": {
+            "type": "string",
+            "title": "Fullname"
+          },
+          "placeId": {
+            "type": "string",
+            "title": "Placeid"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "fullName",
+          "placeId",
+          "city",
+          "lat",
+          "lng",
+          "type"
+        ],
+        "title": "PlaceSuggestion"
+      },
+      "PopularRoute": {
+        "properties": {
+          "originCity": {
+            "type": "string",
+            "title": "Origincity"
+          },
+          "destinationCity": {
+            "type": "string",
+            "title": "Destinationcity"
+          },
+          "trips": {
+            "type": "integer",
+            "title": "Trips"
+          },
+          "minPriceCents": {
+            "type": "integer",
+            "title": "Minpricecents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "originCity",
+          "destinationCity",
+          "trips",
+          "minPriceCents"
+        ],
+        "title": "PopularRoute"
+      },
+      "PopularRoutes": {
+        "properties": {
+          "routes": {
+            "items": {
+              "$ref": "#/components/schemas/PopularRoute"
+            },
+            "type": "array",
+            "title": "Routes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "routes"
+        ],
+        "title": "PopularRoutes"
+      },
+      "Preferences-Input": {
+        "properties": {
+          "smoking": {
+            "type": "boolean",
+            "title": "Smoking",
+            "default": false
+          },
+          "pets": {
+            "type": "boolean",
+            "title": "Pets",
+            "default": false
+          },
+          "music": {
+            "type": "boolean",
+            "title": "Music",
+            "default": true
+          },
+          "chattiness": {
+            "$ref": "#/components/schemas/Chattiness",
+            "default": "normal"
+          },
+          "luggage": {
+            "$ref": "#/components/schemas/LuggageSize",
+            "default": "medium"
+          }
+        },
+        "type": "object",
+        "title": "Preferences"
+      },
+      "Preferences-Output": {
+        "properties": {
+          "smoking": {
+            "type": "boolean",
+            "title": "Smoking",
+            "default": false
+          },
+          "pets": {
+            "type": "boolean",
+            "title": "Pets",
+            "default": false
+          },
+          "music": {
+            "type": "boolean",
+            "title": "Music",
+            "default": true
+          },
+          "chattiness": {
+            "$ref": "#/components/schemas/Chattiness",
+            "default": "normal"
+          },
+          "luggage": {
+            "$ref": "#/components/schemas/LuggageSize",
+            "default": "medium"
+          }
+        },
+        "type": "object",
+        "required": [
+          "smoking",
+          "pets",
+          "music",
+          "chattiness",
+          "luggage"
+        ],
+        "title": "Preferences"
+      },
+      "PriceChange": {
+        "properties": {
+          "priceCents": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Pricecents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "priceCents"
+        ],
+        "title": "PriceChange"
+      },
+      "ProfileUpdate": {
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 2,
+            "title": "Displayname"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 2,
+            "title": "City"
+          },
+          "bio": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Bio",
+            "default": ""
+          },
+          "birthYear": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 1920.0,
+            "title": "Birthyear"
+          },
+          "photoURL": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Photourl",
+            "default": ""
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Languages"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences-Input"
+          }
+        },
+        "type": "object",
+        "required": [
+          "displayName",
+          "phone",
+          "city",
+          "birthYear"
+        ],
+        "title": "ProfileUpdate"
+      },
+      "PublicPassenger": {
+        "properties": {
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "photoURL": {
+            "type": "string",
+            "title": "Photourl",
+            "default": ""
+          },
+          "fromStopIndex": {
+            "type": "integer",
+            "title": "Fromstopindex"
+          },
+          "toStopIndex": {
+            "type": "integer",
+            "title": "Tostopindex"
+          },
+          "seats": {
+            "type": "integer",
+            "title": "Seats"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uid",
+          "name",
+          "photoURL",
+          "fromStopIndex",
+          "toStopIndex",
+          "seats"
+        ],
+        "title": "PublicPassenger"
+      },
+      "PublicProfile": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "displayName": {
+            "type": "string",
+            "title": "Displayname"
+          },
+          "photoURL": {
+            "type": "string",
+            "title": "Photourl",
+            "default": ""
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "bio": {
+            "type": "string",
+            "title": "Bio"
+          },
+          "memberSince": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Membersince"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          },
+          "ratingAsDriver": {
+            "$ref": "#/components/schemas/Rating"
+          },
+          "ratingAsPassenger": {
+            "$ref": "#/components/schemas/Rating"
+          },
+          "badges": {
+            "$ref": "#/components/schemas/Badges"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences-Output"
+          },
+          "vehicles": {
+            "items": {
+              "$ref": "#/components/schemas/PublicVehicle"
+            },
+            "type": "array",
+            "title": "Vehicles"
+          },
+          "tripsCompleted": {
+            "type": "integer",
+            "title": "Tripscompleted"
+          },
+          "cancellationRate": {
+            "type": "number",
+            "title": "Cancellationrate"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/Review"
+            },
+            "type": "array",
+            "title": "Reviews"
+          },
+          "blockedByMe": {
+            "type": "boolean",
+            "title": "Blockedbyme",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "displayName",
+          "photoURL",
+          "city",
+          "bio",
+          "memberSince",
+          "languages",
+          "ratingAsDriver",
+          "ratingAsPassenger",
+          "badges",
+          "preferences",
+          "vehicles",
+          "tripsCompleted",
+          "cancellationRate",
+          "reviews",
+          "blockedByMe"
+        ],
+        "title": "PublicProfile"
+      },
+      "PublicVehicle": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "make": {
+            "type": "string",
+            "title": "Make"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "seats": {
+            "type": "integer",
+            "title": "Seats"
+          },
+          "photoURL": {
+            "type": "string",
+            "title": "Photourl",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "make",
+          "model",
+          "color",
+          "year",
+          "seats",
+          "photoURL"
+        ],
+        "title": "PublicVehicle"
+      },
+      "Rating": {
+        "properties": {
+          "avg": {
+            "type": "number",
+            "title": "Avg",
+            "default": 0
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "avg",
+          "count"
+        ],
+        "title": "Rating"
+      },
+      "Report": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "default": ""
+          },
+          "reporterId": {
+            "type": "string",
+            "title": "Reporterid"
+          },
+          "targetType": {
+            "$ref": "#/components/schemas/ReportTarget"
+          },
+          "targetId": {
+            "type": "string",
+            "title": "Targetid"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReportStatus",
+            "default": "open"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "reporterId",
+          "targetType",
+          "targetId",
+          "reason",
+          "status",
+          "createdAt"
+        ],
+        "title": "Report"
+      },
+      "ReportCreate": {
+        "properties": {
+          "targetType": {
+            "$ref": "#/components/schemas/ReportTarget"
+          },
+          "targetId": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Targetid"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 5,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "targetType",
+          "targetId",
+          "reason"
+        ],
+        "title": "ReportCreate"
+      },
+      "ReportList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Report"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "ReportList"
+      },
+      "ReportStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "resolved",
+          "dismissed"
+        ],
+        "title": "ReportStatus"
+      },
+      "ReportTarget": {
+        "type": "string",
+        "enum": [
+          "user",
+          "trip"
+        ],
+        "title": "ReportTarget"
+      },
+      "ReportUpdate": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ReportStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ReportUpdate"
+      },
+      "Review": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "default": ""
+          },
+          "tripId": {
+            "type": "string",
+            "title": "Tripid"
+          },
+          "bookingId": {
+            "type": "string",
+            "title": "Bookingid"
+          },
+          "authorId": {
+            "type": "string",
+            "title": "Authorid"
+          },
+          "authorName": {
+            "type": "string",
+            "title": "Authorname",
+            "default": ""
+          },
+          "targetId": {
+            "type": "string",
+            "title": "Targetid"
+          },
+          "role": {
+            "$ref": "#/components/schemas/ReviewRole"
+          },
+          "stars": {
+            "type": "integer",
+            "title": "Stars"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "default": ""
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "published": {
+            "type": "boolean",
+            "title": "Published",
+            "default": false
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "tripId",
+          "bookingId",
+          "authorId",
+          "authorName",
+          "targetId",
+          "role",
+          "stars",
+          "text",
+          "tags",
+          "published",
+          "createdAt"
+        ],
+        "title": "Review"
+      },
+      "ReviewCreate": {
+        "properties": {
+          "bookingId": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Bookingid"
+          },
+          "stars": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Stars"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Text",
+            "default": ""
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bookingId",
+          "stars"
+        ],
+        "title": "ReviewCreate"
+      },
+      "ReviewRole": {
+        "type": "string",
+        "enum": [
+          "driver",
+          "passenger"
+        ],
+        "title": "ReviewRole"
+      },
+      "RouteLineResponse": {
+        "properties": {
+          "geometry": {
+            "type": "string",
+            "title": "Geometry"
+          },
+          "distanceKm": {
+            "type": "number",
+            "title": "Distancekm"
+          },
+          "durationMin": {
+            "type": "integer",
+            "title": "Durationmin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geometry",
+          "distanceKm",
+          "durationMin"
+        ],
+        "title": "RouteLineResponse"
+      },
+      "RoutePreview": {
+        "properties": {
+          "distanceKm": {
+            "type": "number",
+            "title": "Distancekm"
+          },
+          "durationMin": {
+            "type": "integer",
+            "title": "Durationmin"
+          },
+          "geometry": {
+            "type": "string",
+            "title": "Geometry"
+          },
+          "legs": {
+            "items": {
+              "$ref": "#/components/schemas/Leg"
+            },
+            "type": "array",
+            "title": "Legs"
+          },
+          "suggestedPriceCents": {
+            "type": "integer",
+            "title": "Suggestedpricecents"
+          },
+          "priceCapCents": {
+            "type": "integer",
+            "title": "Pricecapcents"
+          },
+          "segmentPrices": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Segmentprices"
+          },
+          "segmentCaps": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Segmentcaps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "distanceKm",
+          "durationMin",
+          "geometry",
+          "legs",
+          "suggestedPriceCents",
+          "priceCapCents",
+          "segmentPrices",
+          "segmentCaps"
+        ],
+        "title": "RoutePreview"
+      },
+      "RoutePreviewResponse": {
+        "properties": {
+          "routes": {
+            "items": {
+              "$ref": "#/components/schemas/RoutePreview"
+            },
+            "type": "array",
+            "title": "Routes"
+          },
+          "fuelPricePerLiter": {
+            "type": "number",
+            "title": "Fuelpriceperliter"
+          },
+          "consumption": {
+            "type": "number",
+            "title": "Consumption"
+          },
+          "priceCapMultiplier": {
+            "type": "number",
+            "title": "Pricecapmultiplier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "routes",
+          "fuelPricePerLiter",
+          "consumption",
+          "priceCapMultiplier"
+        ],
+        "title": "RoutePreviewResponse"
+      },
+      "RouteRequest": {
+        "properties": {
+          "stops": {
+            "items": {
+              "$ref": "#/components/schemas/StopInput"
+            },
+            "type": "array",
+            "maxItems": 7,
+            "minItems": 2,
+            "title": "Stops"
+          },
+          "seats": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Seats",
+            "default": 3
+          },
+          "consumption": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 30.0,
+                "minimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consumption"
+          },
+          "priceCents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricecents",
+            "description": "Цена за целия маршрут, за преизчисляване на сегментите"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stops"
+        ],
+        "title": "RouteRequest"
+      },
+      "SavedSearch": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "default": ""
+          },
+          "userId": {
+            "type": "string",
+            "title": "Userid"
+          },
+          "from": {
+            "$ref": "#/components/schemas/Place-Output"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Place-Output"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "radiusKm": {
+            "type": "integer",
+            "title": "Radiuskm",
+            "default": 10
+          },
+          "fromCells": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fromcells"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "userId",
+          "from",
+          "to",
+          "date",
+          "radiusKm",
+          "fromCells",
+          "createdAt"
+        ],
+        "title": "SavedSearch"
+      },
+      "SavedSearchInput": {
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/Place-Input"
+          },
+          "to": {
+            "$ref": "#/components/schemas/Place-Input"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "radiusKm": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Radiuskm",
+            "default": 10
+          }
+        },
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "title": "SavedSearchInput"
+      },
+      "SavedSearchList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SavedSearch"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "SavedSearchList"
+      },
+      "SearchResponse": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/SearchResult"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "radiusKm": {
+            "type": "integer",
+            "title": "Radiuskm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "results",
+          "radiusKm"
+        ],
+        "title": "SearchResponse"
+      },
+      "SearchResult": {
+        "properties": {
+          "trip": {
+            "$ref": "#/components/schemas/Trip"
+          },
+          "fromStopIndex": {
+            "type": "integer",
+            "title": "Fromstopindex"
+          },
+          "toStopIndex": {
+            "type": "integer",
+            "title": "Tostopindex"
+          },
+          "priceCents": {
+            "type": "integer",
+            "title": "Pricecents"
+          },
+          "seatsAvailable": {
+            "type": "integer",
+            "title": "Seatsavailable"
+          },
+          "pickupAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Pickupat"
+          },
+          "dropoffAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Dropoffat"
+          },
+          "pickupDetourKm": {
+            "type": "number",
+            "title": "Pickupdetourkm"
+          },
+          "dropoffDetourKm": {
+            "type": "number",
+            "title": "Dropoffdetourkm"
+          },
+          "passThrough": {
+            "type": "boolean",
+            "title": "Passthrough"
+          }
+        },
+        "type": "object",
+        "required": [
+          "trip",
+          "fromStopIndex",
+          "toStopIndex",
+          "priceCents",
+          "seatsAvailable",
+          "pickupAt",
+          "dropoffAt",
+          "pickupDetourKm",
+          "dropoffDetourKm",
+          "passThrough"
+        ],
+        "title": "SearchResult"
+      },
+      "SortBy": {
+        "type": "string",
+        "enum": [
+          "departure",
+          "price",
+          "distance",
+          "rating"
+        ],
+        "title": "SortBy"
+      },
+      "Stop": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "placeId": {
+            "type": "string",
+            "title": "Placeid",
+            "default": ""
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "default": ""
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order"
+          },
+          "etaOffsetMin": {
+            "type": "integer",
+            "title": "Etaoffsetmin"
+          },
+          "distanceKm": {
+            "type": "number",
+            "title": "Distancekm"
+          },
+          "meetingPoint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Place-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "placeId",
+          "city",
+          "lat",
+          "lng",
+          "order",
+          "etaOffsetMin",
+          "distanceKm",
+          "meetingPoint"
+        ],
+        "title": "Stop"
+      },
+      "StopInput": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "maximum": 44.25,
+            "minimum": 41.2,
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "maximum": 28.7,
+            "minimum": 22.3,
+            "title": "Lng"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "placeId": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Placeid",
+            "default": ""
+          },
+          "city": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "City",
+            "default": ""
+          },
+          "meetingPoint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Place-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "lat",
+          "lng",
+          "name"
+        ],
+        "title": "StopInput"
+      },
+      "Trip": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "default": ""
+          },
+          "driverId": {
+            "type": "string",
+            "title": "Driverid"
+          },
+          "driverSnapshot": {
+            "$ref": "#/components/schemas/DriverSnapshot"
+          },
+          "vehicleId": {
+            "type": "string",
+            "title": "Vehicleid"
+          },
+          "stops": {
+            "items": {
+              "$ref": "#/components/schemas/Stop"
+            },
+            "type": "array",
+            "title": "Stops"
+          },
+          "routeGeometry": {
+            "type": "string",
+            "title": "Routegeometry"
+          },
+          "routeGeohashes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Routegeohashes"
+          },
+          "distanceKm": {
+            "type": "number",
+            "title": "Distancekm"
+          },
+          "durationMin": {
+            "type": "integer",
+            "title": "Durationmin"
+          },
+          "departureAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departureat"
+          },
+          "arrivalAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Arrivalat"
+          },
+          "seatsTotal": {
+            "type": "integer",
+            "title": "Seatstotal"
+          },
+          "segmentSeats": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Segmentseats"
+          },
+          "segmentPrices": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Segmentprices"
+          },
+          "suggestedPriceCents": {
+            "type": "integer",
+            "title": "Suggestedpricecents"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "default": "EUR"
+          },
+          "bookingMode": {
+            "$ref": "#/components/schemas/BookingMode",
+            "default": "instant"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/TripPreferences-Output"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          },
+          "status": {
+            "$ref": "#/components/schemas/TripStatus",
+            "default": "active"
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden",
+            "default": false
+          },
+          "recurringGroupId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recurringgroupid"
+          },
+          "originCity": {
+            "type": "string",
+            "title": "Origincity"
+          },
+          "destinationCity": {
+            "type": "string",
+            "title": "Destinationcity"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "driverId",
+          "driverSnapshot",
+          "vehicleId",
+          "stops",
+          "routeGeometry",
+          "routeGeohashes",
+          "distanceKm",
+          "durationMin",
+          "departureAt",
+          "arrivalAt",
+          "seatsTotal",
+          "segmentSeats",
+          "segmentPrices",
+          "suggestedPriceCents",
+          "currency",
+          "bookingMode",
+          "preferences",
+          "note",
+          "status",
+          "hidden",
+          "recurringGroupId",
+          "originCity",
+          "destinationCity",
+          "createdAt"
+        ],
+        "title": "Trip"
+      },
+      "TripCreate": {
+        "properties": {
+          "stops": {
+            "items": {
+              "$ref": "#/components/schemas/StopInput"
+            },
+            "type": "array",
+            "maxItems": 7,
+            "minItems": 2,
+            "title": "Stops"
+          },
+          "routeIndex": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Routeindex",
+            "default": 0
+          },
+          "departureAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departureat"
+          },
+          "repeatWeekdays": {
+            "items": {
+              "type": "integer",
+              "maximum": 6.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 7,
+            "title": "Repeatweekdays",
+            "description": "0 = понеделник"
+          },
+          "vehicleId": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Vehicleid"
+          },
+          "seats": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Seats"
+          },
+          "priceCents": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Pricecents"
+          },
+          "segmentPrices": {
+            "additionalProperties": {
+              "type": "integer",
+              "maximum": 100000.0,
+              "minimum": 0.0
+            },
+            "type": "object",
+            "title": "Segmentprices"
+          },
+          "bookingMode": {
+            "$ref": "#/components/schemas/BookingMode",
+            "default": "instant"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/TripPreferences-Input"
+          },
+          "luggage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LuggageSize"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Note",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "stops",
+          "departureAt",
+          "vehicleId",
+          "seats",
+          "priceCents"
+        ],
+        "title": "TripCreate"
+      },
+      "TripCreated": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ids"
+        ],
+        "title": "TripCreated"
+      },
+      "TripDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "default": ""
+          },
+          "driverId": {
+            "type": "string",
+            "title": "Driverid"
+          },
+          "driverSnapshot": {
+            "$ref": "#/components/schemas/DriverSnapshot"
+          },
+          "vehicleId": {
+            "type": "string",
+            "title": "Vehicleid"
+          },
+          "stops": {
+            "items": {
+              "$ref": "#/components/schemas/Stop"
+            },
+            "type": "array",
+            "title": "Stops"
+          },
+          "routeGeometry": {
+            "type": "string",
+            "title": "Routegeometry"
+          },
+          "routeGeohashes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Routegeohashes"
+          },
+          "distanceKm": {
+            "type": "number",
+            "title": "Distancekm"
+          },
+          "durationMin": {
+            "type": "integer",
+            "title": "Durationmin"
+          },
+          "departureAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departureat"
+          },
+          "arrivalAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Arrivalat"
+          },
+          "seatsTotal": {
+            "type": "integer",
+            "title": "Seatstotal"
+          },
+          "segmentSeats": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Segmentseats"
+          },
+          "segmentPrices": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Segmentprices"
+          },
+          "suggestedPriceCents": {
+            "type": "integer",
+            "title": "Suggestedpricecents"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "default": "EUR"
+          },
+          "bookingMode": {
+            "$ref": "#/components/schemas/BookingMode",
+            "default": "instant"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/TripPreferences-Output"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          },
+          "status": {
+            "$ref": "#/components/schemas/TripStatus",
+            "default": "active"
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden",
+            "default": false
+          },
+          "recurringGroupId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recurringgroupid"
+          },
+          "originCity": {
+            "type": "string",
+            "title": "Origincity"
+          },
+          "destinationCity": {
+            "type": "string",
+            "title": "Destinationcity"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "vehicle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicVehicle"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "passengers": {
+            "items": {
+              "$ref": "#/components/schemas/PublicPassenger"
+            },
+            "type": "array",
+            "title": "Passengers"
+          },
+          "blocked": {
+            "type": "boolean",
+            "title": "Blocked",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "driverId",
+          "driverSnapshot",
+          "vehicleId",
+          "stops",
+          "routeGeometry",
+          "routeGeohashes",
+          "distanceKm",
+          "durationMin",
+          "departureAt",
+          "arrivalAt",
+          "seatsTotal",
+          "segmentSeats",
+          "segmentPrices",
+          "suggestedPriceCents",
+          "currency",
+          "bookingMode",
+          "preferences",
+          "note",
+          "status",
+          "hidden",
+          "recurringGroupId",
+          "originCity",
+          "destinationCity",
+          "createdAt",
+          "vehicle",
+          "passengers",
+          "blocked"
+        ],
+        "title": "TripDetail"
+      },
+      "TripList": {
+        "properties": {
+          "trips": {
+            "items": {
+              "$ref": "#/components/schemas/Trip"
+            },
+            "type": "array",
+            "title": "Trips"
+          }
+        },
+        "type": "object",
+        "required": [
+          "trips"
+        ],
+        "title": "TripList"
+      },
+      "TripPreferences-Input": {
+        "properties": {
+          "smoking": {
+            "type": "boolean",
+            "title": "Smoking",
+            "default": false
+          },
+          "pets": {
+            "type": "boolean",
+            "title": "Pets",
+            "default": false
+          },
+          "music": {
+            "type": "boolean",
+            "title": "Music",
+            "default": true
+          },
+          "chattiness": {
+            "$ref": "#/components/schemas/Chattiness",
+            "default": "normal"
+          },
+          "luggage": {
+            "$ref": "#/components/schemas/LuggageSize",
+            "default": "medium"
+          },
+          "maxTwoBack": {
+            "type": "boolean",
+            "title": "Maxtwoback",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "TripPreferences"
+      },
+      "TripPreferences-Output": {
+        "properties": {
+          "smoking": {
+            "type": "boolean",
+            "title": "Smoking",
+            "default": false
+          },
+          "pets": {
+            "type": "boolean",
+            "title": "Pets",
+            "default": false
+          },
+          "music": {
+            "type": "boolean",
+            "title": "Music",
+            "default": true
+          },
+          "chattiness": {
+            "$ref": "#/components/schemas/Chattiness",
+            "default": "normal"
+          },
+          "luggage": {
+            "$ref": "#/components/schemas/LuggageSize",
+            "default": "medium"
+          },
+          "maxTwoBack": {
+            "type": "boolean",
+            "title": "Maxtwoback",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "smoking",
+          "pets",
+          "music",
+          "chattiness",
+          "luggage",
+          "maxTwoBack"
+        ],
+        "title": "TripPreferences"
+      },
+      "TripPrivate": {
+        "properties": {
+          "plate": {
+            "type": "string",
+            "title": "Plate",
+            "default": ""
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/Contact"
+            },
+            "type": "array",
+            "title": "Contacts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "plate",
+          "contacts"
+        ],
+        "title": "TripPrivate",
+        "description": "Данни, видими само след потвърдена резервация (или за шофьора)."
+      },
+      "TripStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "full",
+          "cancelled",
+          "completed"
+        ],
+        "title": "TripStatus"
+      },
+      "TripUpdate": {
+        "properties": {
+          "departureAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Departureat"
+          },
+          "seats": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 8.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seats"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "title": "TripUpdate"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Vehicle": {
+        "properties": {
+          "make": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Make"
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Model"
+          },
+          "color": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Color"
+          },
+          "year": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 1970.0,
+            "title": "Year"
+          },
+          "seats": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Seats",
+            "description": "Места за пътници"
+          },
+          "plate": {
+            "type": "string",
+            "maxLength": 12,
+            "minLength": 4,
+            "title": "Plate"
+          },
+          "photoURL": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Photourl",
+            "default": ""
+          },
+          "consumption": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 30.0,
+                "minimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consumption"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "default": ""
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "make",
+          "model",
+          "color",
+          "year",
+          "seats",
+          "plate",
+          "photoURL",
+          "consumption",
+          "id",
+          "createdAt"
+        ],
+        "title": "Vehicle"
+      },
+      "VehicleInput": {
+        "properties": {
+          "make": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Make"
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Model"
+          },
+          "color": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Color"
+          },
+          "year": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 1970.0,
+            "title": "Year"
+          },
+          "seats": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Seats",
+            "description": "Места за пътници"
+          },
+          "plate": {
+            "type": "string",
+            "maxLength": 12,
+            "minLength": 4,
+            "title": "Plate"
+          },
+          "photoURL": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Photourl",
+            "default": ""
+          },
+          "consumption": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 30.0,
+                "minimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Consumption"
+          }
+        },
+        "type": "object",
+        "required": [
+          "make",
+          "model",
+          "color",
+          "year",
+          "seats",
+          "plate"
+        ],
+        "title": "VehicleInput"
+      },
+      "Visibility": {
+        "properties": {
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hidden"
+        ],
+        "title": "Visibility"
+      },
+      "Participant": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "photoURL": {
+            "default": "",
+            "title": "Photourl",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "photoURL"
+        ],
+        "title": "Participant",
+        "type": "object"
+      },
+      "Conversation": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ConversationType"
+          },
+          "tripId": {
+            "title": "Tripid",
+            "type": "string"
+          },
+          "participantIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Participantids",
+            "type": "array"
+          },
+          "participants": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Participant"
+            },
+            "title": "Participants",
+            "type": "object"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "lastMessage": {
+            "default": "",
+            "title": "Lastmessage",
+            "type": "string"
+          },
+          "lastMessageAt": {
+            "format": "date-time",
+            "title": "Lastmessageat",
+            "type": "string"
+          },
+          "unread": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Unread",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "tripId",
+          "participantIds",
+          "participants",
+          "title",
+          "lastMessage",
+          "lastMessageAt",
+          "unread"
+        ],
+        "title": "Conversation",
+        "type": "object"
+      },
+      "NotificationType": {
+        "enum": [
+          "booking_requested",
+          "booking_confirmed",
+          "booking_accepted",
+          "booking_rejected",
+          "booking_expired",
+          "booking_cancelled",
+          "price_changed",
+          "price_change_requested",
+          "price_accepted",
+          "price_rejected",
+          "time_changed",
+          "trip_cancelled",
+          "new_message",
+          "departure_reminder",
+          "review_invite",
+          "review_published",
+          "saved_search_match"
+        ],
+        "title": "NotificationType",
+        "type": "string"
+      },
+      "Notification": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "userId": {
+            "title": "Userid",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/NotificationType"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "title": "Payload",
+            "type": "object"
+          },
+          "read": {
+            "default": false,
+            "title": "Read",
+            "type": "boolean"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "type",
+          "payload",
+          "read",
+          "createdAt"
+        ],
+        "title": "Notification",
+        "type": "object"
+      }
+    }
+  }
+}
