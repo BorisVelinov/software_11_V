@@ -12,6 +12,8 @@ import { BULGARIA_BOUNDS } from "@/config/app";
 import { decodePolyline, type LngLat } from "@/lib/geo";
 import { cn } from "@/lib/utils";
 
+import { withoutSourceUrls } from "./esri-style";
+
 export interface MapMarker {
   lat: number;
   lng: number;
@@ -45,6 +47,10 @@ const STYLES = {
 function styleUrl(key: keyof typeof STYLES) {
   const params = new URLSearchParams({ token: API_KEY ?? "", language: "bg" });
   return `${STYLE_BASE}/${STYLES[key]}?${params}`;
+}
+
+function applyStyle(map: MaplibreMap, key: keyof typeof STYLES) {
+  map.setStyle(styleUrl(key), { transformStyle: (_previous, next) => withoutSourceUrls(next) });
 }
 
 const COLORS: Record<MapMarker["kind"], string> = {
@@ -119,7 +125,6 @@ export default function RideMapInner(props: RideMapProps) {
     const [west, south, east, north] = BULGARIA_BOUNDS;
     const map = new maplibregl.Map({
       container: container.current,
-      style: styleUrl("satellite"),
       bounds: BULGARIA_BOUNDS,
       maxBounds: [
         [west - 2, south - 1.5],
@@ -144,6 +149,7 @@ export default function RideMapInner(props: RideMapProps) {
       addLayers(map);
       setStyleVersion((value) => value + 1);
     });
+    applyStyle(map, "satellite");
     map.on("click", (event) => {
       const { onRouteSelect, onMapClick } = latest.current;
       const hit = map.getLayer("alternatives")
@@ -245,7 +251,7 @@ export default function RideMapInner(props: RideMapProps) {
             onClick={() => {
               if (key === style) return;
               setStyle(key);
-              mapRef.current?.setStyle(styleUrl(key));
+              if (mapRef.current) applyStyle(mapRef.current, key);
             }}
             className={cn(
               "rounded px-2 py-1 text-xs font-medium",
