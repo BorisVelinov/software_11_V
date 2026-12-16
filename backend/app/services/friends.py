@@ -119,13 +119,20 @@ class FriendService:
         )
 
     def search(self, user_id: str, text: str) -> list[Person]:
-        """Хора по име. Без попълнен профил името е част от имейла, затова тях ги няма тук."""
+        """Хора по част от името или по целия имейл.
+
+        Без попълнен профил името може да е част от имейла, затова такива хора излизат
+        само за някого, който вече знае точния им имейл.
+        """
         viewer = self.users.get(user_id)
         blocked = set(viewer.blocked_user_ids) if viewer else set()
         found = self.users.find(
             [
-                ("displayName", "icontains", text),
-                ("onboarded", "==", True),
+                *(
+                    [("email", "==", text.lower())]
+                    if "@" in text
+                    else [("displayName", "icontains", text), ("onboarded", "==", True)]
+                ),
                 ("disabled", "==", False),
                 ("id", "!=", user_id),
             ],

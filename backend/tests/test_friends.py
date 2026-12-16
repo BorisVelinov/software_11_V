@@ -124,6 +124,22 @@ async def test_search(client: httpx.AsyncClient, db: Database) -> None:
     assert missing.status_code == 422
 
 
+async def test_search_by_exact_email(client: httpx.AsyncClient, db: Database) -> None:
+    make_user(db, "new", display_name="Нова", onboarded=False)
+
+    async def find(q: str) -> list[dict[str, str]]:
+        response = await client.get("/api/friends/search", params={"q": q}, headers=as_user("ana"))
+        return response.json()["items"]  # type: ignore[no-any-return]
+
+    found = await find(" New@Example.com ")
+    assert [item["id"] for item in found] == ["new"]
+    assert "email" not in found[0]
+    assert await find("new@example") == []  # част от имейл не стига
+    assert await find("@example.com") == []
+    assert await find("Нова") == []
+    assert (await client.post("/api/friends/new", headers=as_user("ana"))).status_code == 200
+
+
 async def test_deleted_account_leaves_friends(client: httpx.AsyncClient) -> None:
     await befriend(client)
     deleted = await client.delete("/api/me", headers=as_user("ana"))

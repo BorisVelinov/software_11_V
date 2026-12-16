@@ -26,7 +26,7 @@ def friends(
 @limiter.limit("60/minute")
 def search_people(
     request: Request,
-    q: Annotated[str, Query(min_length=2, max_length=60)],
+    q: Annotated[str, Query(min_length=2, max_length=254)],
     user: CurrentUser = Depends(get_current_user),
     db: Database = Depends(get_db),
 ) -> People:

@@ -92,7 +92,7 @@ export function FriendsView() {
             {...field}
             type="search"
             autoComplete="off"
-            maxLength={60}
+            maxLength={254}
             placeholder={t("placeholder")}
             value={text}
             onChange={(event) => setText(event.target.value)}
