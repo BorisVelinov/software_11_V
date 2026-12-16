@@ -17,6 +17,7 @@ type Notification = Schemas["Notification"];
 
 function href({ type, payload }: Notification): string {
   if (type === "new_message") return `/messages?c=${encodeURIComponent(String(payload.conversationId))}`;
+  if (type === "friend_requested" || type === "friend_accepted") return "/friends";
   if (type === "review_invite" || type === "booking_requested") return "/my-trips";
   return payload.tripId ? `/trips/${String(payload.tripId)}` : "/my-trips";
 }

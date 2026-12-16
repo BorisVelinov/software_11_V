@@ -25,8 +25,8 @@ Supabase Realtime. Всички записи минават през Python, к�
 
 1. В [supabase.com](https://supabase.com) → **New project**. Регион: **Frankfurt (eu-central-1)**.
    Запишете паролата на базата данни.
-2. **SQL Editor**: пуснете поред двата файла от `supabase/migrations/`
-   (първо `…_init.sql`, после `…_storage.sql`). Те създават таблиците, индексите, правилата
+2. **SQL Editor**: пуснете поред файловете от `supabase/migrations/`
+   (`…_init.sql`, `…_storage.sql`, `…_friends.sql`). Те създават таблиците, индексите, правилата
    за достъп, публикацията за Realtime и bucket-а `photos` за снимки.
    С [Supabase CLI](https://supabase.com/docs/guides/cli) вместо това: `npx supabase link`,
    после `npm run db:push` от корена.

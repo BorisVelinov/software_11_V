@@ -37,6 +37,8 @@ def _matches(row: Row, column: str, op: str, expected: Any) -> bool:
         return bool(set(value or []) & set(expected))
     if value is None or expected is None:
         return False
+    if op == "icontains":
+        return expected.casefold() in value.casefold()
     return bool(
         {
             "<": value < expected,

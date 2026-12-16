@@ -8,7 +8,14 @@ from app.schemas.admin import AppConfig
 from app.schemas.booking import Booking
 from app.schemas.common import utcnow
 from app.schemas.search import SavedSearch
-from app.schemas.social import Conversation, Message, Notification, Report, Review
+from app.schemas.social import (
+    Conversation,
+    Friendship,
+    Message,
+    Notification,
+    Report,
+    Review,
+)
 from app.schemas.trip import Trip
 from app.schemas.user import User
 from app.schemas.vehicle import Vehicle
@@ -54,6 +61,11 @@ class MessageRepository(Repository[Message]):
     def __init__(self, db: Database, conversation_id: str) -> None:
         super().__init__(db)
         self.scope = ("conversation_id", conversation_id)
+
+
+class FriendshipRepository(Repository[Friendship]):
+    model = Friendship
+    table = "friendships"
 
 
 class ReviewRepository(Repository[Review]):

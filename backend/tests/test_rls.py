@@ -138,6 +138,7 @@ READS: list[tuple[str, str | None, str, object]] = [
     ("anon", None, "rate_limits", "denied"),
     ("authenticated", A, "cache_routes", "denied"),
     ("authenticated", A, "cache_geocode", "denied"),
+    ("authenticated", A, "friendships", "denied"),
 ]
 
 

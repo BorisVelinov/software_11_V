@@ -35,6 +35,7 @@ export const config = {
     "/trips/new",
     "/my-trips/:path*",
     "/messages/:path*",
+    "/friends",
     "/notifications",
     "/profile/edit",
     "/onboarding",

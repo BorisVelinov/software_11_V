@@ -2296,6 +2296,193 @@
         }
       }
     },
+    "/api/friends": {
+      "get": {
+        "tags": [
+          "friends"
+        ],
+        "summary": "Friends",
+        "operationId": "friends_api_friends_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FriendList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/friends/search": {
+      "get": {
+        "tags": [
+          "friends"
+        ],
+        "summary": "Search People",
+        "operationId": "search_people_api_friends_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 60,
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/People"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/friends/{user_id}": {
+      "post": {
+        "tags": [
+          "friends"
+        ],
+        "summary": "Add Friend",
+        "operationId": "add_friend_api_friends__user_id__post",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FriendshipChange"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "friends"
+        ],
+        "summary": "Remove Friend",
+        "operationId": "remove_friend_api_friends__user_id__delete",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/admin/stats": {
       "get": {
         "tags": [
@@ -3086,8 +3273,8 @@
           "tripId": {
             "type": "string",
             "maxLength": 128,
-            "minLength": 1,
-            "title": "Tripid"
+            "title": "Tripid",
+            "default": ""
           },
           "type": {
             "$ref": "#/components/schemas/ConversationType",
@@ -3101,9 +3288,6 @@
           }
         },
         "type": "object",
-        "required": [
-          "tripId"
-        ],
         "title": "ConversationCreate"
       },
       "ConversationCreated": {
@@ -3123,7 +3307,8 @@
         "type": "string",
         "enum": [
           "direct",
-          "group"
+          "group",
+          "friend"
         ],
         "title": "ConversationType"
       },
@@ -3206,6 +3391,61 @@
           "error"
         ],
         "title": "ErrorResponse"
+      },
+      "FriendList": {
+        "properties": {
+          "friends": {
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            },
+            "type": "array",
+            "title": "Friends"
+          },
+          "incoming": {
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            },
+            "type": "array",
+            "title": "Incoming"
+          },
+          "outgoing": {
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            },
+            "type": "array",
+            "title": "Outgoing"
+          }
+        },
+        "type": "object",
+        "required": [
+          "friends",
+          "incoming",
+          "outgoing"
+        ],
+        "title": "FriendList"
+      },
+      "FriendshipChange": {
+        "properties": {
+          "friendship": {
+            "$ref": "#/components/schemas/FriendshipState"
+          }
+        },
+        "type": "object",
+        "required": [
+          "friendship"
+        ],
+        "title": "FriendshipChange"
+      },
+      "FriendshipState": {
+        "type": "string",
+        "enum": [
+          "none",
+          "incoming",
+          "outgoing",
+          "friends"
+        ],
+        "title": "FriendshipState",
+        "description": "Приятелството, погледнато от единия потребител."
       },
       "GeocodeResponse": {
         "properties": {
@@ -3575,6 +3815,56 @@
           "items"
         ],
         "title": "PendingReviews"
+      },
+      "People": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Person"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "People"
+      },
+      "Person": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "photoURL": {
+            "type": "string",
+            "title": "Photourl",
+            "default": ""
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "default": ""
+          },
+          "friendship": {
+            "$ref": "#/components/schemas/FriendshipState"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "photoURL",
+          "city",
+          "friendship"
+        ],
+        "title": "Person"
       },
       "Place-Input": {
         "properties": {
@@ -3996,6 +4286,10 @@
             "type": "boolean",
             "title": "Blockedbyme",
             "default": false
+          },
+          "friendship": {
+            "$ref": "#/components/schemas/FriendshipState",
+            "default": "none"
           }
         },
         "type": "object",
@@ -4015,7 +4309,8 @@
           "tripsCompleted",
           "cancellationRate",
           "reviews",
-          "blockedByMe"
+          "blockedByMe",
+          "friendship"
         ],
         "title": "PublicProfile"
       },
@@ -5647,6 +5942,7 @@
             "$ref": "#/components/schemas/ConversationType"
           },
           "tripId": {
+            "default": "",
             "title": "Tripid",
             "type": "string"
           },
@@ -5719,7 +6015,9 @@
           "departure_reminder",
           "review_invite",
           "review_published",
-          "saved_search_match"
+          "saved_search_match",
+          "friend_requested",
+          "friend_accepted"
         ],
         "title": "NotificationType",
         "type": "string"

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 
 import { Glass } from "./glass";
-import { sectionOf, useIsMobile, useShell, type Detent } from "./shell-context";
+import { useIsMobile, useShell, type Detent } from "./shell-context";
 
 const ORDER: Detent[] = ["full", "half", "peek"];
 /** Преместване, след което допирът се смята за влачене, в пиксели. */
@@ -36,7 +36,6 @@ export function Panel({ children }: { children: ReactNode }) {
   const body = useRef<HTMLDivElement>(null);
   const drag = useRef({ x: 0, y: 0, base: 0, lastY: 0, lastTime: 0, speed: 0, moved: false });
   const hidden = mobile ? detent === "peek" : collapsed;
-  const section = sectionOf(path);
 
   useEffect(() => {
     body.current?.scrollTo(0, 0);
@@ -154,7 +153,7 @@ export function Panel({ children }: { children: ReactNode }) {
         ref={sheet}
         data-detent={detent}
         data-collapsed={collapsed}
-        data-wide={section === "messages" || path.startsWith("/admin")}
+        data-wide={path.startsWith("/messages") || path.startsWith("/admin")}
         inert={hidden}
         className="sheet"
         onFocus={(event) => {

@@ -5,7 +5,8 @@ import { ArrowLeft, Check, CheckCheck, Send, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
@@ -16,8 +17,9 @@ import { formatDateTime, formatTime } from "@/lib/format";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { cn } from "@/lib/utils";
 
+import { useThread } from "./use-thread";
+
 type Conversation = Schemas["Conversation"];
-type Message = Schemas["Message"];
 
 function other(conversation: Conversation, uid: string) {
   const id = conversation.participantIds.find((item) => item !== uid);
@@ -28,18 +30,10 @@ function Thread({ conversation, uid }: { conversation: Conversation; uid: string
   const t = useTranslations("messages");
   const [text, setText] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
-  const latest = useRealtime<Message>(`messages:${conversation.id}`, () => ({
-    table: "messages",
-    filter: `conversation_id=eq.${conversation.id}`,
-    load: (db) =>
-      db
-        .from("messages")
-        .select("*")
-        .eq("conversation_id", conversation.id)
-        .order("created_at", { ascending: false })
-        .limit(200),
-  }));
-  const messages = latest && [...latest].reverse();
+  const scroller = useRef<HTMLDivElement>(null);
+  /** Височината преди дозареждане, за да остане четеното съобщение на мястото си. */
+  const heightBefore = useRef<number | null>(null);
+  const { messages, more, loading, loadOlder } = useThread(conversation.id);
   const send = useMutation({
     mutationFn: (value: string) =>
       api(`conversations/${conversation.id}/messages`, { method: "POST", body: { text: value } }),
@@ -51,13 +45,32 @@ function Thread({ conversation, uid }: { conversation: Conversation; uid: string
     if (unread > 0) void api(`conversations/${conversation.id}/read`, { method: "POST" });
   }, [conversation.id, unread]);
 
-  const count = messages?.length ?? 0;
+  const newest = messages?.at(-1)?.id;
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "nearest" });
-  }, [count]);
+  }, [newest]);
+
+  const oldest = messages?.[0]?.id;
+  useLayoutEffect(() => {
+    if (heightBefore.current === null || !scroller.current) return;
+    scroller.current.scrollTop = scroller.current.scrollHeight - heightBefore.current;
+    heightBefore.current = null;
+  }, [oldest]);
+
+  async function showOlder() {
+    const element = scroller.current;
+    if (element) heightBefore.current = element.scrollHeight - element.scrollTop;
+    try {
+      await loadOlder();
+    } catch {
+      heightBefore.current = null;
+      toast.error(t("olderFailed"));
+    }
+  }
 
   const title =
     conversation.type === "group" ? t("group") : (other(conversation, uid)?.name ?? "");
+  const friendId = conversation.participantIds.find((id) => id !== uid);
 
   return (
     <Card className="flex h-[max(20rem,calc(100dvh-16.5rem))] md:h-[calc(100dvh-8.5rem)] flex-col gap-3">
@@ -69,14 +82,30 @@ function Thread({ conversation, uid }: { conversation: Conversation; uid: string
         </Button>
         <div className="min-w-0">
           <p className="truncate font-semibold">{title}</p>
-          <Link href={`/trips/${conversation.tripId}`} className="text-xs text-primary underline">
-            {conversation.title}
+          <Link
+            href={
+              conversation.type === "friend" ? `/u/${friendId}` : `/trips/${conversation.tripId}`
+            }
+            className="text-xs text-primary underline"
+          >
+            {conversation.type === "friend" ? t("viewProfile") : conversation.title}
           </Link>
         </div>
       </div>
 
-      <div className="flex-1 space-y-2 overflow-y-auto" aria-live="polite">
+      <div
+        ref={scroller}
+        className="flex-1 space-y-2 overflow-y-auto overscroll-contain"
+        aria-live="polite"
+      >
         {messages === null && <SkeletonList count={2} />}
+        {more && (
+          <div className="text-center">
+            <Button variant="ghost" size="sm" disabled={loading} onClick={() => void showOlder()}>
+              {t("older")}
+            </Button>
+          </div>
+        )}
         {messages?.map((message) => {
           const own = message.senderId === uid;
           const read = message.readBy.some((id) => id !== message.senderId);
@@ -152,12 +181,24 @@ export function MessagesView() {
         .select("*")
         .contains("participant_ids", [uid])
         .order("last_message_at", { ascending: false })
-        .limit(50),
+        .limit(500),
   }));
 
   if (!isSupabaseConfigured) return <EmptyState title={common("configMissing")} />;
   if (!uid || conversations === null) return <SkeletonList />;
-  if (!conversations.length) return <EmptyState title={t("empty")} text={t("emptyHint")} />;
+  if (!conversations.length) {
+    return (
+      <EmptyState
+        title={t("empty")}
+        text={t("emptyHint")}
+        action={
+          <Button asChild>
+            <Link href="/friends">{t("findFriends")}</Link>
+          </Button>
+        }
+      />
+    );
+  }
 
   const active = conversations.find((item) => item.id === selected);
 
@@ -188,7 +229,8 @@ export function MessagesView() {
                     {conversation.type === "group" ? t("group") : person?.name}
                   </span>
                   <span className="block truncate text-xs text-muted-foreground">
-                    {conversation.title} · {formatDateTime(conversation.lastMessageAt)}
+                    {conversation.type === "friend" ? t("friend") : conversation.title} ·{" "}
+                    {formatDateTime(conversation.lastMessageAt)}
                   </span>
                   <span className="block truncate text-xs">{conversation.lastMessage}</span>
                 </span>

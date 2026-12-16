@@ -21,7 +21,7 @@ export function sectionOf(path: string): Section {
   if (path === "/trips/new") return "new";
   if (path === "/" || /^\/(search|trips|route|u)(\/|$)/.test(path)) return "map";
   if (path.startsWith("/my-trips")) return "trips";
-  if (path.startsWith("/messages")) return "messages";
+  if (/^\/(messages|friends)(\/|$)/.test(path)) return "messages";
   return "account";
 }
 

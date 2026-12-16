@@ -14,7 +14,7 @@ export function useUnread() {
         .select("*")
         .contains("participant_ids", [uid])
         .order("last_message_at", { ascending: false })
-        .limit(50),
+        .limit(500),
   }));
   const notifications = useRealtime<Schemas["Notification"]>(uid && `nav-notif:${uid}`, () => ({
     table: "notifications",

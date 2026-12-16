@@ -6,6 +6,7 @@ import {
   LogOut,
   Settings2,
   ShieldCheck,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -13,6 +14,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
 
+import { useFriends } from "@/components/friends/use-friends";
 import { Button } from "@/components/ui/button";
 import { Avatar, Card, Skeleton } from "@/components/ui/misc";
 import { useMe, useSignOut } from "@/hooks/use-me";
@@ -98,6 +100,7 @@ export function AccountView() {
   const { data: me, isPending } = useMe();
   const signOut = useSignOut();
   const unread = useUnread();
+  const friends = useFriends();
 
   return (
     <div className="space-y-5">
@@ -123,6 +126,12 @@ export function AccountView() {
               label={nav("notifications")}
               icon={Bell}
               count={unread.notifications}
+            />
+            <Row
+              href="/friends"
+              label={t("friends")}
+              icon={Users}
+              count={friends.data?.incoming.length}
             />
             <Row href="/profile/edit" label={t("edit")} icon={Settings2} />
             {me.isAdmin && <Row href="/admin" label={nav("admin")} icon={ShieldCheck} />}

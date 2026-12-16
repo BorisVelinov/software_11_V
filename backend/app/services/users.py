@@ -9,6 +9,7 @@ from app.repositories.base import Database
 from app.repositories.collections import (
     BookingRepository,
     ConversationRepository,
+    FriendshipRepository,
     MessageRepository,
     NotificationRepository,
     SavedSearchRepository,
@@ -17,11 +18,12 @@ from app.repositories.collections import (
     VehicleRepository,
 )
 from app.schemas.booking import HOLDING
-from app.schemas.social import PublicProfile
+from app.schemas.social import FriendshipState, PublicProfile
 from app.schemas.trip import TripStatus
 from app.schemas.user import Badges, Me, ProfileUpdate, User
 from app.schemas.vehicle import PublicVehicle, Vehicle, VehicleInput
 from app.services.bookings import BookingService
+from app.services.friends import FriendService
 from app.services.reviews import ReviewService
 from app.services.trips import TripService, require_adult_driver
 
@@ -115,6 +117,9 @@ class UserService:
             cancellation_rate=user.cancellation_rate,
             reviews=ReviewService(self.db).for_user(user_id),
             blocked_by_me=bool(viewer and user_id in viewer.blocked_user_ids),
+            friendship=(
+                FriendService(self.db).state(viewer.id, user_id) if viewer else FriendshipState.NONE
+            ),
         )
 
     def set_block(self, identity: CurrentUser, target_id: str, blocked: bool) -> None:
@@ -126,6 +131,7 @@ class UserService:
         ids = [uid for uid in user.blocked_user_ids if uid != target_id]
         if blocked:
             ids.append(target_id)
+            FriendService(self.db).remove(user.id, target_id)
         self.users.update(user.id, {"blockedUserIds": ids})
 
     def delete_account(self, user_id: str, delete_auth_and_files: Callable[[str], None]) -> None:
@@ -175,6 +181,9 @@ class UserService:
         searches = SavedSearchRepository(self.db)
         for search in searches.find([("userId", "==", user_id)]):
             searches.delete(search.id)
+        friendships = FriendshipRepository(self.db)
+        for friendship in friendships.find([("userIds", "array_contains", user_id)]):
+            friendships.delete(friendship.id)
         notifications = NotificationRepository(self.db)
         for item in notifications.find([("userId", "==", user_id)]):
             notifications.delete(item.id)

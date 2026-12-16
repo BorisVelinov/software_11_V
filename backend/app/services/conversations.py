@@ -1,4 +1,7 @@
-"""Чат: 1-на-1 и групов за пътуване. Четенето е от браузъра, записът е тук."""
+"""Чат: 1-на-1 и групов за пътуване и чат между приятели.
+
+Четенето е от браузъра, записът е тук. Разговори и съобщения не се трият.
+"""
 
 import re
 
@@ -23,6 +26,7 @@ from app.schemas.social import (
     Participant,
 )
 from app.schemas.trip import Trip
+from app.services.friends import FriendService, friendship_id
 from app.services.notifications import NotificationService, trip_payload
 
 PHONE_RE = re.compile(r"\+?\d(?:[\s\-()]?\d){8,}")
@@ -60,7 +64,29 @@ class ConversationService:
         passengers = [b.passenger_id for b in confirmed if b.status in CONFIRMED]
         return list(dict.fromkeys([trip.driver_id, *passengers]))
 
+    def _open_friend(self, user_id: str, other_id: str) -> str:
+        self._check_friends(user_id, other_id)
+        conversation_id = f"friend_{friendship_id(user_id, other_id)}"
+        if self.repo.get(conversation_id) is None:
+            members = [user_id, other_id]
+            self.repo.save(
+                Conversation(
+                    id=conversation_id,
+                    type=ConversationType.FRIEND,
+                    participant_ids=members,
+                    participants=self._participants(members),
+                )
+            )
+        return conversation_id
+
+    def _check_friends(self, user_id: str, other_id: str) -> None:
+        self._check_not_blocked(user_id, other_id)
+        if not FriendService(self.db).are_friends(user_id, other_id):
+            raise ForbiddenError("Можете да си пишете, след като станете приятели.")
+
     def open(self, user_id: str, data: ConversationCreate) -> str:
+        if data.type == ConversationType.FRIEND:
+            return self._open_friend(user_id, data.other_user_id)
         trip = self.trips.get(data.trip_id)
         if trip is None:
             raise NotFoundError("Пътуването не е намерено.")
@@ -136,7 +162,9 @@ class ConversationService:
         trip = self.trips.get(conversation.trip_id)
         others = [uid for uid in conversation.participant_ids if uid != user_id]
 
-        if conversation.type == ConversationType.DIRECT and others:
+        if conversation.type == ConversationType.FRIEND:
+            self._check_friends(user_id, others[0])
+        elif conversation.type == ConversationType.DIRECT and others:
             self._check_not_blocked(user_id, others[0])
             passenger = others[0] if trip and trip.driver_id == user_id else user_id
             confirmed = any(

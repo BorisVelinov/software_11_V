@@ -4,7 +4,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Annotated, Any
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from app.schemas.common import CamelModel, Document, utcnow
 from app.schemas.user import Badges, Preferences, Rating
@@ -14,6 +14,7 @@ from app.schemas.vehicle import PublicVehicle
 class ConversationType(StrEnum):
     DIRECT = "direct"
     GROUP = "group"
+    FRIEND = "friend"  # между приятели, без пътуване
 
 
 class Participant(CamelModel):
@@ -23,7 +24,7 @@ class Participant(CamelModel):
 
 class Conversation(Document):
     type: ConversationType
-    trip_id: str
+    trip_id: str = ""
     participant_ids: list[str]
     participants: dict[str, Participant] = Field(default_factory=dict)
     title: str = ""
@@ -40,9 +41,16 @@ class Message(Document):
 
 
 class ConversationCreate(CamelModel):
-    trip_id: Annotated[str, Field(min_length=1, max_length=128)]
+    trip_id: Annotated[str, Field(max_length=128)] = ""
     type: ConversationType = ConversationType.DIRECT
     other_user_id: Annotated[str, Field(max_length=128)] = ""
+
+    @model_validator(mode="after")
+    def has_target(self) -> "ConversationCreate":
+        friend = self.type == ConversationType.FRIEND
+        if not (self.other_user_id if friend else self.trip_id):
+            raise ValueError("изберете приятел" if friend else "изберете пътуване")
+        return self
 
 
 class ConversationCreated(CamelModel):
@@ -51,6 +59,49 @@ class ConversationCreated(CamelModel):
 
 class MessageCreate(CamelModel):
     text: Annotated[str, Field(min_length=1, max_length=2000)]
+
+
+class FriendshipStatus(StrEnum):
+    PENDING = "pending"
+    ACCEPTED = "accepted"
+
+
+class Friendship(Document):
+    user_ids: list[str]
+    requester_id: str
+    status: FriendshipStatus = FriendshipStatus.PENDING
+    created_at: datetime = Field(default_factory=utcnow)
+
+
+class FriendshipState(StrEnum):
+    """Приятелството, погледнато от единия потребител."""
+
+    NONE = "none"
+    INCOMING = "incoming"
+    OUTGOING = "outgoing"
+    FRIENDS = "friends"
+
+
+class FriendshipChange(CamelModel):
+    friendship: FriendshipState
+
+
+class Person(CamelModel):
+    id: str
+    name: str
+    photo_url: str = Field(default="", alias="photoURL")
+    city: str = ""
+    friendship: FriendshipState
+
+
+class People(CamelModel):
+    items: list[Person]
+
+
+class FriendList(CamelModel):
+    friends: list[Person]
+    incoming: list[Person]
+    outgoing: list[Person]
 
 
 class NotificationType(StrEnum):
@@ -71,6 +122,8 @@ class NotificationType(StrEnum):
     REVIEW_INVITE = "review_invite"
     REVIEW_PUBLISHED = "review_published"
     SAVED_SEARCH_MATCH = "saved_search_match"
+    FRIEND_REQUESTED = "friend_requested"
+    FRIEND_ACCEPTED = "friend_accepted"
 
 
 class Notification(Document):
@@ -142,6 +195,7 @@ class PublicProfile(CamelModel):
     cancellation_rate: float
     reviews: list[Review]
     blocked_by_me: bool = False
+    friendship: FriendshipState = FriendshipState.NONE
 
 
 class ReportTarget(StrEnum):

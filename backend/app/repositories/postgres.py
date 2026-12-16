@@ -1,6 +1,7 @@
 """Postgres (Supabase) реализация на `Database`."""
 
 import random
+import re
 import time
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
@@ -63,6 +64,10 @@ def _where(filters: Sequence[Filter]) -> tuple[sql.Composable, list[Any]]:
             parts.append(sql.SQL("{} && %s").format(name))
         elif op == "in":
             parts.append(sql.SQL("{} = any(%s)").format(name))
+        elif op == "icontains":
+            parts.append(sql.SQL("{} ilike %s").format(name))
+            params.append("%" + re.sub(r"([\\%_])", r"\\\1", value) + "%")
+            continue
         else:
             operator = {"==": "=", "!=": "<>"}.get(op, op)
             parts.append(sql.SQL("{} " + operator + " %s").format(name))

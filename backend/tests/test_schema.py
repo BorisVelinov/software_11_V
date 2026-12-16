@@ -12,13 +12,14 @@ from app.repositories.postgres import _where
 from app.schemas.admin import AppConfig
 from app.schemas.common import Document
 
-MIGRATION = Path(__file__).parents[2] / "supabase" / "migrations" / "20261214000000_init.sql"
+MIGRATIONS = Path(__file__).parents[2] / "supabase" / "migrations"
 TABLE_RE = re.compile(r"create table public\.(\w+) \((.*?)\n\);", re.S)
 
 
 def sql_tables() -> dict[str, dict[str, str]]:
     tables = {}
-    for name, body in TABLE_RE.findall(MIGRATION.read_text(encoding="utf-8")):
+    text = "\n".join(path.read_text(encoding="utf-8") for path in sorted(MIGRATIONS.glob("*.sql")))
+    for name, body in TABLE_RE.findall(text):
         columns = {}
         for line in body.strip().splitlines():
             column, kind, *_ = line.strip().rstrip(",").split()
@@ -34,6 +35,7 @@ REPOSITORIES: list[tuple[type[Repository[Document]], str | None]] = [
     (collections.BookingRepository, None),  # type: ignore[list-item]
     (collections.ConversationRepository, None),  # type: ignore[list-item]
     (collections.MessageRepository, "conversation_id"),  # type: ignore[list-item]
+    (collections.FriendshipRepository, None),  # type: ignore[list-item]
     (collections.ReviewRepository, None),  # type: ignore[list-item]
     (collections.NotificationRepository, None),  # type: ignore[list-item]
     (collections.SavedSearchRepository, None),  # type: ignore[list-item]

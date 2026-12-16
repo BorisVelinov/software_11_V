@@ -610,6 +610,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/friends": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Friends */
+        get: operations["friends_api_friends_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/friends/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search People */
+        get: operations["search_people_api_friends_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/friends/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Friend */
+        post: operations["add_friend_api_friends__user_id__post"];
+        /** Remove Friend */
+        delete: operations["remove_friend_api_friends__user_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/stats": {
         parameters: {
             query?: never;
@@ -932,7 +984,10 @@ export interface components {
         };
         /** ConversationCreate */
         ConversationCreate: {
-            /** Tripid */
+            /**
+             * Tripid
+             * @default
+             */
             tripId: string;
             /** @default direct */
             type: components["schemas"]["ConversationType"];
@@ -951,7 +1006,7 @@ export interface components {
          * ConversationType
          * @enum {string}
          */
-        ConversationType: "direct" | "group";
+        ConversationType: "direct" | "group" | "friend";
         /** Disabled */
         Disabled: {
             /** Disabled */
@@ -993,6 +1048,25 @@ export interface components {
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
         };
+        /** FriendList */
+        FriendList: {
+            /** Friends */
+            friends: components["schemas"]["Person"][];
+            /** Incoming */
+            incoming: components["schemas"]["Person"][];
+            /** Outgoing */
+            outgoing: components["schemas"]["Person"][];
+        };
+        /** FriendshipChange */
+        FriendshipChange: {
+            friendship: components["schemas"]["FriendshipState"];
+        };
+        /**
+         * FriendshipState
+         * @description Приятелството, погледнато от единия потребител.
+         * @enum {string}
+         */
+        FriendshipState: "none" | "incoming" | "outgoing" | "friends";
         /** GeocodeResponse */
         GeocodeResponse: {
             /** Results */
@@ -1178,6 +1252,29 @@ export interface components {
         PendingReviews: {
             /** Items */
             items: components["schemas"]["PendingReview"][];
+        };
+        /** People */
+        People: {
+            /** Items */
+            items: components["schemas"]["Person"][];
+        };
+        /** Person */
+        Person: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Photourl
+             * @default
+             */
+            photoURL: string;
+            /**
+             * City
+             * @default
+             */
+            city: string;
+            friendship: components["schemas"]["FriendshipState"];
         };
         /** Place */
         "Place-Input": {
@@ -1380,6 +1477,8 @@ export interface components {
              * @default false
              */
             blockedByMe: boolean;
+            /** @default none */
+            friendship: components["schemas"]["FriendshipState"];
         };
         /** PublicVehicle */
         PublicVehicle: {
@@ -2098,7 +2197,10 @@ export interface components {
              */
             id: string;
             type: components["schemas"]["ConversationType"];
-            /** Tripid */
+            /**
+             * Tripid
+             * @default
+             */
             tripId: string;
             /** Participantids */
             participantIds: string[];
@@ -2130,7 +2232,7 @@ export interface components {
          * NotificationType
          * @enum {string}
          */
-        NotificationType: "booking_requested" | "booking_confirmed" | "booking_accepted" | "booking_rejected" | "booking_expired" | "booking_cancelled" | "price_changed" | "price_change_requested" | "price_accepted" | "price_rejected" | "time_changed" | "trip_cancelled" | "new_message" | "departure_reminder" | "review_invite" | "review_published" | "saved_search_match";
+        NotificationType: "booking_requested" | "booking_confirmed" | "booking_accepted" | "booking_rejected" | "booking_expired" | "booking_cancelled" | "price_changed" | "price_change_requested" | "price_accepted" | "price_rejected" | "time_changed" | "trip_cancelled" | "new_message" | "departure_reminder" | "review_invite" | "review_published" | "saved_search_match" | "friend_requested" | "friend_accepted";
         /** Notification */
         Notification: {
             /**
@@ -3822,6 +3924,155 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ok"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    friends_api_friends_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FriendList"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    search_people_api_friends_search_get: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["People"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_friend_api_friends__user_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FriendshipChange"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_friend_api_friends__user_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

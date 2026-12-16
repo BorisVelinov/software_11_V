@@ -24,7 +24,18 @@ R = TypeVar("R")
 
 Filter = tuple[str, str, Any]
 Row = dict[str, Any]
-OPERATORS = ("==", "!=", "<", "<=", ">", ">=", "in", "array_contains", "array_contains_any")
+OPERATORS = (
+    "==",
+    "!=",
+    "<",
+    "<=",
+    ">",
+    ">=",
+    "in",
+    "array_contains",
+    "array_contains_any",
+    "icontains",
+)
 
 
 @dataclass(frozen=True)

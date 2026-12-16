@@ -8,6 +8,7 @@ from app.api.routers import (
     admin,
     bookings,
     cron,
+    friends,
     geocode,
     me,
     search,
@@ -53,6 +54,7 @@ def create_app() -> FastAPI:
         search,
         bookings,
         social,
+        friends,
         admin,
         cron,
     ):

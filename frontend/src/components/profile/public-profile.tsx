@@ -5,6 +5,7 @@ import { Ban, Camera, Car, Mail, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
+import { FriendActions } from "@/components/friends/friend-actions";
 import { ReportButton } from "@/components/trip/report-button";
 import { Button } from "@/components/ui/button";
 import { Avatar, Badge, Card, EmptyState, SkeletonList, Stars } from "@/components/ui/misc";
@@ -27,7 +28,12 @@ export function PublicProfile({ userId }: { userId: string }) {
       api(`users/${userId}/block`, { method: blocked ? "POST" : "DELETE" }),
     onSuccess: async (_, blocked) => {
       toast.success(t(blocked ? "blocked" : "unblocked"));
-      await client.invalidateQueries({ queryKey: ["profile", userId] });
+      // Блокирането прекратява и приятелството.
+      await Promise.all(
+        [["profile", userId], ["friends"]].map((queryKey) =>
+          client.invalidateQueries({ queryKey }),
+        ),
+      );
     },
   });
 
@@ -115,17 +121,22 @@ export function PublicProfile({ userId }: { userId: string }) {
           </Badge>
         </div>
         {me && me.id !== userId && (
-          <div className="flex gap-2 border-t pt-3">
-            <ReportButton type="user" id={userId} />
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={block.isPending}
-              onClick={() => block.mutate(!data.blockedByMe)}
-            >
-              <Ban />
-              {t(data.blockedByMe ? "unblock" : "block")}
-            </Button>
+          <div className="space-y-2 border-t pt-3">
+            {!data.blockedByMe && (
+              <FriendActions userId={userId} name={data.displayName} state={data.friendship} />
+            )}
+            <div className="flex gap-2">
+              <ReportButton type="user" id={userId} />
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={block.isPending}
+                onClick={() => block.mutate(!data.blockedByMe)}
+              >
+                <Ban />
+                {t(data.blockedByMe ? "unblock" : "block")}
+              </Button>
+            </div>
           </div>
         )}
       </Card>
