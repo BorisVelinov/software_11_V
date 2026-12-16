@@ -29,6 +29,12 @@ interface LiveQuery {
 }
 
 /**
+ * Прави името на всеки канал уникално. При повторено име Supabase връща вече отворения канал
+ * и хвърля грешка, ако два компонента следят едно и също.
+ */
+let channelCount = 0;
+
+/**
  * Зарежда редовете и ги презарежда при всяка промяна в таблицата (Supabase Realtime).
  * `key` трябва да се променя, когато заявката се променя; null = без абонамент.
  * Връща null, докато няма данни.
@@ -52,7 +58,7 @@ export function useRealtime<T>(key: string | null, query: () => LiveQuery | null
     };
 
     const channel = client
-      .channel(`live:${key}`)
+      .channel(`live:${key}:${++channelCount}`)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: spec.table, filter: spec.filter },
