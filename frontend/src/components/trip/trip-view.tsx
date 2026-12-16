@@ -153,199 +153,193 @@ export function TripView({ tripId }: { tripId: string }) {
         </p>
       </header>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
-        <div className="min-w-0 space-y-4">
-          <RideMap className="h-96" routes={[trip.routeGeometry]} highlight={highlight} markers={markers} />
+      <RideMap routes={[trip.routeGeometry]} highlight={highlight} markers={markers} />
 
-          <Card className="space-y-3">
-            <h2 className="font-semibold">{t("stops")}</h2>
-            <ol className="relative space-y-3 border-l-2 border-primary/40 pl-4">
-              {trip.stops.map((stop, i) => (
-                <li key={stop.order} className={i < from || i > to ? "opacity-50" : ""}>
-                  <span className="absolute -left-[7px] mt-1.5 size-3 rounded-full border-2 border-primary bg-card" />
-                  <p className="text-sm font-semibold">
-                    {formatTime(addMinutes(trip.departureAt, stop.etaOffsetMin))} · {stop.name}
-                  </p>
-                  {stop.meetingPoint && (
-                    <p className="text-xs text-muted-foreground">{stop.meetingPoint.name}</p>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </Card>
-
-          <Card className="space-y-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <Link href={`/u/${trip.driverId}`} className="flex items-center gap-3">
-                <Avatar src={trip.driverSnapshot.photoURL} name={trip.driverSnapshot.name} size={48} />
-                <span>
-                  <span className="block text-xs text-muted-foreground">{t("driver")}</span>
-                  <span className="font-semibold">{trip.driverSnapshot.name}</span>
-                  {trip.driverSnapshot.ratingCount > 0 && (
-                    <span className="flex items-center gap-1 text-xs">
-                      <Stars value={trip.driverSnapshot.rating} />({trip.driverSnapshot.ratingCount})
-                    </span>
-                  )}
-                </span>
-              </Link>
-              <div className="ml-auto">
-                <PreferenceIcons trip={trip} />
-              </div>
-            </div>
-            {trip.vehicle && (
-              <p className="text-sm">
-                <span className="text-muted-foreground">{t("car")}: </span>
-                {trip.vehicle.make} {trip.vehicle.model}, {trip.vehicle.color}, {trip.vehicle.year}
-              </p>
-            )}
-            {trip.note && (
-              <div>
-                <h3 className="text-sm font-semibold">{t("note")}</h3>
-                <p className="text-sm whitespace-pre-line">{trip.note}</p>
-              </div>
-            )}
-          </Card>
-
-          <Card className="space-y-2">
-            <h2 className="font-semibold">{t("passengers")}</h2>
-            {!me && <p className="text-sm text-muted-foreground">{t("loginToSee")}</p>}
-            {me && trip.passengers.length === 0 && (
-              <p className="text-sm text-muted-foreground">{t("noPassengers")}</p>
-            )}
-            <div className="flex flex-wrap gap-3">
-              {trip.passengers.map((p) => (
-                <Link key={p.uid} href={`/u/${p.uid}`} className="flex items-center gap-2 text-sm">
-                  <Avatar src={p.photoURL} name={p.name} size={32} />
-                  {p.name}
-                </Link>
-              ))}
-            </div>
-          </Card>
-        </div>
-
-        <aside className="space-y-4">
-          <Card className="space-y-3 lg:sticky lg:top-20">
-            <h2 className="font-semibold">{t("segment")}</h2>
-            <div className="grid grid-cols-2 gap-2">
-              <Field label={t("boarding")}>
-                {(f) => (
-                  <Select
-                    {...f}
-                    disabled={Boolean(booking)}
-                    value={from}
-                    onChange={(e) => {
-                      const value = Number(e.target.value);
-                      setSegment({ from: value, to: Math.max(to, value + 1) });
-                    }}
-                  >
-                    {trip.stops.slice(0, -1).map((stop, i) => (
-                      <option key={stop.order} value={i}>
-                        {stop.city}
-                      </option>
-                    ))}
-                  </Select>
-                )}
-              </Field>
-              <Field label={t("leaving")}>
-                {(f) => (
-                  <Select
-                    {...f}
-                    disabled={Boolean(booking)}
-                    value={to}
-                    onChange={(e) => setSegment({ from, to: Number(e.target.value) })}
-                  >
-                    {trip.stops.map((stop, i) =>
-                      i > from ? (
-                        <option key={stop.order} value={i}>
-                          {stop.city}
-                        </option>
-                      ) : null,
-                    )}
-                  </Select>
-                )}
-              </Field>
-            </div>
-            <p className="text-2xl font-bold text-primary">
-              {formatPrice(booking?.priceCents ?? price)}{" "}
-              <span className="text-sm font-normal text-muted-foreground">
-                {common("perPerson")}
-              </span>
-            </p>
-            <p className="text-sm">{t("seatsLeft", { count: free })}</p>
-            <Badge>{t(trip.bookingMode === "instant" ? "instant" : "manual")}</Badge>
-
-            {isDriver ? (
-              <>
-                <p className="text-sm text-muted-foreground">{t("own")}</p>
-                <Button asChild className="w-full">
-                  <Link href="/my-trips">{t("manage")}</Link>
-                </Button>
-              </>
-            ) : booking ? (
-              <div className="space-y-2 border-t pt-3">
-                <p className="flex items-center justify-between text-sm font-semibold">
-                  {t("yourBooking")} · {common("seats", { count: booking.seats })}
-                  <BookingStatusBadge booking={booking} />
-                </p>
-                <PassengerBookingActions booking={booking} />
-              </div>
-            ) : blocker ? (
-              <p role="status" className="text-sm font-medium text-destructive">
-                {blocker}
-              </p>
-            ) : (
-              <Button
-                size="lg"
-                className="w-full"
-                onClick={() => {
-                  if (me) setOpen(true);
-                  else router.push(`/login?next=${encodeURIComponent(`/trips/${tripId}`)}`);
+      <Card className="space-y-3">
+        <h2 className="font-semibold">{t("segment")}</h2>
+        <div className="grid grid-cols-2 gap-2">
+          <Field label={t("boarding")}>
+            {(f) => (
+              <Select
+                {...f}
+                disabled={Boolean(booking)}
+                value={from}
+                onChange={(e) => {
+                  const value = Number(e.target.value);
+                  setSegment({ from: value, to: Math.max(to, value + 1) });
                 }}
               >
-                {t("book")}
-              </Button>
+                {trip.stops.slice(0, -1).map((stop, i) => (
+                  <option key={stop.order} value={i}>
+                    {stop.city}
+                  </option>
+                ))}
+              </Select>
             )}
-
-            {!isDriver && !trip.blocked && (
-              <Button
-                variant="outline"
-                className="w-full"
-                disabled={openChat.isPending}
-                onClick={() => (me ? openChat.mutate({ tripId }) : router.push("/login"))}
+          </Field>
+          <Field label={t("leaving")}>
+            {(f) => (
+              <Select
+                {...f}
+                disabled={Boolean(booking)}
+                value={to}
+                onChange={(e) => setSegment({ from, to: Number(e.target.value) })}
               >
-                <MessageSquare />
-                {t("message")}
-              </Button>
+                {trip.stops.map((stop, i) =>
+                  i > from ? (
+                    <option key={stop.order} value={i}>
+                      {stop.city}
+                    </option>
+                  ) : null,
+                )}
+              </Select>
             )}
-            <div className="flex justify-between">
-              <Button variant="ghost" size="sm" onClick={() => void share()}>
-                <Share2 />
-                {t("share")}
-              </Button>
-              {!isDriver && <ReportButton type="trip" id={tripId} />}
-            </div>
-          </Card>
+          </Field>
+        </div>
+        <p className="text-2xl font-bold text-primary">
+          {formatPrice(booking?.priceCents ?? price)}{" "}
+          <span className="text-sm font-normal text-muted-foreground">
+            {common("perPerson")}
+          </span>
+        </p>
+        <p className="text-sm">{t("seatsLeft", { count: free })}</p>
+        <Badge>{t(trip.bookingMode === "instant" ? "instant" : "manual")}</Badge>
 
-          {secret && (confirmed || isDriver) && (
-            <Card className="space-y-2">
-              <h2 className="font-semibold">{t("contacts")}</h2>
-              <p className="text-sm">
-                {t("plate")}: <strong>{secret.plate}</strong>
+        {isDriver ? (
+          <>
+            <p className="text-sm text-muted-foreground">{t("own")}</p>
+            <Button asChild className="w-full">
+              <Link href="/my-trips">{t("manage")}</Link>
+            </Button>
+          </>
+        ) : booking ? (
+          <div className="space-y-2 border-t pt-3">
+            <p className="flex items-center justify-between text-sm font-semibold">
+              {t("yourBooking")} · {common("seats", { count: booking.seats })}
+              <BookingStatusBadge booking={booking} />
+            </p>
+            <PassengerBookingActions booking={booking} />
+          </div>
+        ) : blocker ? (
+          <p role="status" className="text-sm font-medium text-destructive">
+            {blocker}
+          </p>
+        ) : (
+          <Button
+            size="lg"
+            className="w-full"
+            onClick={() => {
+              if (me) setOpen(true);
+              else router.push(`/login?next=${encodeURIComponent(`/trips/${tripId}`)}`);
+            }}
+          >
+            {t("book")}
+          </Button>
+        )}
+
+        {!isDriver && !trip.blocked && (
+          <Button
+            variant="outline"
+            className="w-full"
+            disabled={openChat.isPending}
+            onClick={() => (me ? openChat.mutate({ tripId }) : router.push("/login"))}
+          >
+            <MessageSquare />
+            {t("message")}
+          </Button>
+        )}
+        <div className="flex justify-between">
+          <Button variant="ghost" size="sm" onClick={() => void share()}>
+            <Share2 />
+            {t("share")}
+          </Button>
+          {!isDriver && <ReportButton type="trip" id={tripId} />}
+        </div>
+      </Card>
+
+      {secret && (confirmed || isDriver) && (
+        <Card className="space-y-2">
+          <h2 className="font-semibold">{t("contacts")}</h2>
+          <p className="text-sm">
+            {t("plate")}: <strong>{secret.plate}</strong>
+          </p>
+          {secret.contacts.map((contact) => (
+            <a
+              key={contact.uid}
+              href={`tel:${contact.phone}`}
+              className="flex items-center gap-2 text-sm underline"
+            >
+              <Phone aria-hidden className="size-4" />
+              {contact.name}: {contact.phone}
+            </a>
+          ))}
+        </Card>
+      )}
+
+      <Card className="space-y-3">
+        <h2 className="font-semibold">{t("stops")}</h2>
+        <ol className="relative space-y-3 border-l-2 border-primary/40 pl-4">
+          {trip.stops.map((stop, i) => (
+            <li key={stop.order} className={i < from || i > to ? "opacity-50" : ""}>
+              <span className="absolute -left-[7px] mt-1.5 size-3 rounded-full border-2 border-primary bg-card" />
+              <p className="text-sm font-semibold">
+                {formatTime(addMinutes(trip.departureAt, stop.etaOffsetMin))} · {stop.name}
               </p>
-              {secret.contacts.map((contact) => (
-                <a
-                  key={contact.uid}
-                  href={`tel:${contact.phone}`}
-                  className="flex items-center gap-2 text-sm underline"
-                >
-                  <Phone aria-hidden className="size-4" />
-                  {contact.name}: {contact.phone}
-                </a>
-              ))}
-            </Card>
-          )}
-        </aside>
-      </div>
+              {stop.meetingPoint && (
+                <p className="text-xs text-muted-foreground">{stop.meetingPoint.name}</p>
+              )}
+            </li>
+          ))}
+        </ol>
+      </Card>
+
+      <Card className="space-y-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href={`/u/${trip.driverId}`} className="flex items-center gap-3">
+            <Avatar src={trip.driverSnapshot.photoURL} name={trip.driverSnapshot.name} size={48} />
+            <span>
+              <span className="block text-xs text-muted-foreground">{t("driver")}</span>
+              <span className="font-semibold">{trip.driverSnapshot.name}</span>
+              {trip.driverSnapshot.ratingCount > 0 && (
+                <span className="flex items-center gap-1 text-xs">
+                  <Stars value={trip.driverSnapshot.rating} />({trip.driverSnapshot.ratingCount})
+                </span>
+              )}
+            </span>
+          </Link>
+          <div className="ml-auto">
+            <PreferenceIcons trip={trip} />
+          </div>
+        </div>
+        {trip.vehicle && (
+          <p className="text-sm">
+            <span className="text-muted-foreground">{t("car")}: </span>
+            {trip.vehicle.make} {trip.vehicle.model}, {trip.vehicle.color}, {trip.vehicle.year}
+          </p>
+        )}
+        {trip.note && (
+          <div>
+            <h3 className="text-sm font-semibold">{t("note")}</h3>
+            <p className="text-sm whitespace-pre-line">{trip.note}</p>
+          </div>
+        )}
+      </Card>
+
+      <Card className="space-y-2">
+        <h2 className="font-semibold">{t("passengers")}</h2>
+        {!me && <p className="text-sm text-muted-foreground">{t("loginToSee")}</p>}
+        {me && trip.passengers.length === 0 && (
+          <p className="text-sm text-muted-foreground">{t("noPassengers")}</p>
+        )}
+        <div className="flex flex-wrap gap-3">
+          {trip.passengers.map((p) => (
+            <Link key={p.uid} href={`/u/${p.uid}`} className="flex items-center gap-2 text-sm">
+              <Avatar src={p.photoURL} name={p.name} size={32} />
+              {p.name}
+            </Link>
+          ))}
+        </div>
+      </Card>
 
       <Dialog
         open={open}

@@ -66,7 +66,7 @@ export function PublicProfile({ userId }: { userId: string }) {
             </div>
           </div>
         </div>
-        <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-3 text-sm @lg:grid-cols-4">
           {ratings.map(([label, rating]) => (
             <div key={label}>
               <dt className="text-muted-foreground">{label}</dt>

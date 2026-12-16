@@ -58,7 +58,7 @@ export default async function RoutePage({ params }: Props) {
         </Button>
       </div>
       {data?.results.length ? (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3">
           {data.results.map((result) => (
             <TripCard key={result.trip.id} trip={result.trip} segment={result} />
           ))}
@@ -67,7 +67,6 @@ export default async function RoutePage({ params }: Props) {
         <EmptyState title={t("empty")} />
       )}
       <RideMap
-        className="h-80"
         markers={[
           { lat: from.lat, lng: from.lng, kind: "start", label: from.name },
           { lat: to.lat, lng: to.lng, kind: "end", label: to.name },

@@ -41,7 +41,7 @@ function Stats() {
   ] as const;
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 @lg:grid-cols-4">
         {tiles.map(([label, value]) => (
           <Card key={label}>
             <p className="text-sm text-muted-foreground">{label}</p>
@@ -137,7 +137,7 @@ function Moderation() {
     moderate.mutate({ path: `users/${encodeURIComponent(userId.trim())}`, body: { disabled } });
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-3 @lg:grid-cols-2">
       <Card className="space-y-2">
         <Field label={t("tripId")}>
           {(f) => <Input {...f} value={tripId} onChange={(e) => setTripId(e.target.value)} />}

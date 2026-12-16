@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-xl border bg-card p-4 shadow-sm", className)} {...props} />;
+  return <div className={cn("rounded-2xl bg-card p-4", className)} {...props} />;
 }
 
 export function Badge({
@@ -30,7 +30,7 @@ export function Badge({
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden className={cn("animate-pulse rounded-lg bg-muted", className)} />;
+  return <div aria-hidden className={cn("animate-pulse rounded-2xl bg-muted", className)} />;
 }
 
 export function SkeletonList({ count = 3 }: { count?: number }) {
@@ -92,7 +92,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed p-8 text-center">
+    <div className="flex flex-col items-center gap-3 rounded-2xl bg-card p-8 text-center">
       <svg viewBox="0 0 120 70" className="h-20 text-primary" aria-hidden fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 62h112" />
         <path d="M14 56c18-2 14-34 40-34s22 26 52 8" strokeDasharray="2 8" />

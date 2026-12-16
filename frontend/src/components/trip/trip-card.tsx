@@ -61,30 +61,41 @@ export function TripCard({ trip, href, segment, active, onHover }: Props) {
   return (
     <Link
       href={href ?? `/trips/${trip.id}`}
-      className="block"
+      className="block rounded-2xl"
       onFocus={onHover}
       onMouseEnter={onHover}
     >
       <Card
         className={cn(
-          "h-full space-y-3 transition-colors hover:border-primary",
-          active && "border-primary ring-1 ring-primary",
+          "space-y-3 transition-shadow hover:ring-2 hover:ring-primary",
+          active && "ring-2 ring-primary",
         )}
       >
-        <div className="flex items-start justify-between gap-3">
+        {/* Като ред от табло на гара: часовете са най-едри, а между тях е пътят. */}
+        <div className="flex items-center gap-3">
+          <div className="flex flex-1 items-center gap-2 font-condensed text-3xl leading-none font-bold tabular-nums">
+            <span>{formatTime(pickup)}</span>
+            <span aria-hidden className="flex flex-1 items-center text-primary">
+              <span className="size-2.5 rounded-full border-2 border-current" />
+              <span className="h-0.5 flex-1 bg-current" />
+              <span className="size-2.5 rounded-full bg-current" />
+            </span>
+            <span>{formatTime(dropoff)}</span>
+          </div>
+          <span className="sign px-3 py-2 font-condensed text-xl leading-none font-bold">
+            {formatPrice(price)}
+          </span>
+        </div>
+        <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">{formatDate(pickup)}</p>
-            <p className="font-semibold">
-              {formatTime(pickup)} → {formatTime(dropoff)}
-            </p>
-            <p className="truncate text-sm">
+            <p className="text-lg leading-snug font-semibold">
               {from?.city} → {to?.city}
             </p>
+            <p className="text-sm text-muted-foreground">{formatDate(pickup)}</p>
           </div>
-          <div className="text-right">
-            <p className="text-lg font-bold text-primary">{formatPrice(price)}</p>
-            <p className="text-xs text-muted-foreground">{common("seats", { count: seats })}</p>
-          </div>
+          <p className="text-sm whitespace-nowrap text-muted-foreground">
+            {common("seats", { count: seats })}
+          </p>
         </div>
         {segment?.passThrough && (
           <div className="flex flex-wrap gap-2 text-xs">

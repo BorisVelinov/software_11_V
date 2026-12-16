@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { RideMap, type MapMarker } from "@/components/map/ride-map";
 import { VehicleForm } from "@/components/profile/vehicle-form";
 import { PlaceInput, type PlaceValue } from "@/components/search/place-input";
+import { useShell } from "@/components/shell/shell-context";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/field";
 import { Card, EmptyState, Skeleton } from "@/components/ui/misc";
@@ -56,6 +57,7 @@ export function TripWizard({ me, vehicles, template }: Props) {
   const search = useTranslations("search");
   const router = useRouter();
   const client = useQueryClient();
+  const { setDetent } = useShell();
 
   const [step, setStep] = useState(0);
   const [stops, setStops] = useState(() => initialStops(template));
@@ -181,6 +183,8 @@ export function TripWizard({ me, vehicles, template }: Props) {
     setProblem(null);
     setPinFor(null);
     setStep(target);
+    // На тези стъпки се гледа картата, затова панелът ѝ прави място.
+    if (STEPS[target] === "map" || STEPS[target] === "review") setDetent("half");
   }
 
   const publish = useMutation({
@@ -290,7 +294,7 @@ export function TripWizard({ me, vehicles, template }: Props) {
                 {t("addStop")}
               </Button>
             )}
-            <RideMap className="h-72" markers={markers} onMapClick={mapClick} />
+            <RideMap markers={markers} onMapClick={mapClick} />
           </>
         )}
 
@@ -320,7 +324,6 @@ export function TripWizard({ me, vehicles, template }: Props) {
               </fieldset>
             )}
             <RideMap
-              className="h-96"
               routes={routes.map((item) => item.geometry)}
               active={routeIndex}
               markers={markers}
@@ -340,7 +343,10 @@ export function TripWizard({ me, vehicles, template }: Props) {
                     size="sm"
                     variant={pinFor === i ? "default" : "outline"}
                     aria-pressed={pinFor === i}
-                    onClick={() => setPinFor(pinFor === i ? null : i)}
+                    onClick={() => {
+                      setPinFor(pinFor === i ? null : i);
+                      setDetent("half");
+                    }}
                   >
                     <MapPin />
                     {t("setPin")}
@@ -358,7 +364,7 @@ export function TripWizard({ me, vehicles, template }: Props) {
 
         {STEPS[step] === "time" && (
           <>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 @lg:grid-cols-2">
               <Field label={t("departureDate")}>
                 {(f) => <Input {...f} type="date" min={toSofiaInputs(new Date()).date} {...form.register("date")} />}
               </Field>
@@ -526,7 +532,7 @@ export function TripWizard({ me, vehicles, template }: Props) {
                 </Select>
               )}
             </Field>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 @lg:grid-cols-2">
               <Field label={profile("luggage")}>
                 {(f) => (
                   <Select {...f} {...form.register("luggage")}>
@@ -550,7 +556,7 @@ export function TripWizard({ me, vehicles, template }: Props) {
                 )}
               </Field>
             </div>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-2 @lg:grid-cols-2">
               <Checkbox label={profile("smoking")} {...form.register("smoking")} />
               <Checkbox label={profile("pets")} {...form.register("pets")} />
               <Checkbox label={profile("music")} {...form.register("music")} />
@@ -564,7 +570,7 @@ export function TripWizard({ me, vehicles, template }: Props) {
 
         {STEPS[step] === "review" && route && departure && (
           <>
-            <RideMap className="h-64" routes={[route.geometry]} markers={markers} />
+            <RideMap routes={[route.geometry]} markers={markers} />
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
               <dt className="text-muted-foreground">{t("steps.route")}</dt>
               <dd>{stops.map((s) => s.place?.city).join(" → ")}</dd>

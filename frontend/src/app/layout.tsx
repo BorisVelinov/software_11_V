@@ -1,14 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
+import { Sofia_Sans, Sofia_Sans_Condensed } from "next/font/google";
 import type { ReactNode } from "react";
 
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
 import { Providers } from "@/components/providers";
+import { AppShell } from "@/components/shell/app-shell";
 import { appConfig } from "@/config/app";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
+
+/** Sofia Sans е създаден за София и има българските форми на буквите. */
+const sans = Sofia_Sans({ subsets: ["cyrillic", "latin"], variable: "--font-sofia" });
+const condensed = Sofia_Sans_Condensed({
+  subsets: ["cyrillic", "latin"],
+  variable: "--font-sofia-condensed",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(appConfig.siteUrl),
@@ -26,13 +33,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="bg" suppressHydrationWarning>
-      <body className="flex min-h-dvh flex-col antialiased">
+    <html lang="bg" suppressHydrationWarning className={`${sans.variable} ${condensed.variable}`}>
+      <body className="antialiased">
         <NextIntlClientProvider>
           <Providers>
-            <Header />
-            <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
-            <Footer />
+            <AppShell>{children}</AppShell>
           </Providers>
         </NextIntlClientProvider>
       </body>

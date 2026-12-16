@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { BellRing, SlidersHorizontal } from "lucide-react";
+import { BellRing, Pencil, SlidersHorizontal } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -14,11 +14,12 @@ import { Checkbox, Field, Select } from "@/components/ui/field";
 import { EmptyState, SkeletonList } from "@/components/ui/misc";
 import { useMe } from "@/hooks/use-me";
 import { api, type Schemas } from "@/lib/api-client";
+import { formatDate } from "@/lib/format";
 import { decodePolyline, sliceLine } from "@/lib/geo";
-import { cn } from "@/lib/utils";
 
 import type { PlaceValue } from "./place-input";
 import { SearchForm } from "./search-form";
+import type { SearchValues } from "./search-href";
 
 const FILTERS = [
   ["instant_only", "instantOnly"],
@@ -44,6 +45,33 @@ function readPlace(params: URLSearchParams, prefix: "from" | "to"): PlaceValue |
   return lat && lng ? { name, lat, lng, city: name, placeId: "" } : null;
 }
 
+/** След търсене формата се свива до един ред, за да се виждат резултатите. */
+function SearchSummary({ values }: { values: SearchValues }) {
+  const t = useTranslations("search");
+  const common = useTranslations("common");
+  const [editing, setEditing] = useState(!values.from || !values.to);
+  if (editing) return <SearchForm initial={values} />;
+  return (
+    <button
+      type="button"
+      aria-label={t("change")}
+      onClick={() => setEditing(true)}
+      className="flex w-full items-center gap-3 rounded-2xl bg-card p-4 text-left hover:bg-muted"
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-lg font-semibold">
+          {values.from?.name} → {values.to?.name}
+        </span>
+        <span className="text-sm text-muted-foreground">
+          {values.date ? formatDate(values.date) : t("anyDate")},{" "}
+          {common("seats", { count: values.seats })}
+        </span>
+      </span>
+      <Pencil aria-hidden className="size-5 text-primary" />
+    </button>
+  );
+}
+
 export function SearchView() {
   const params = useSearchParams();
   const router = useRouter();
@@ -51,7 +79,6 @@ export function SearchView() {
   const { data: me } = useMe();
   const [filters, setFilters] = useState<Filters>({ sort: "departure" });
   const [showFilters, setShowFilters] = useState(false);
-  const [tab, setTab] = useState<"list" | "map">("list");
   const [selected, setSelected] = useState<string | null>(null);
 
   const from = readPlace(params, "from");
@@ -104,14 +131,14 @@ export function SearchView() {
 
   return (
     <div className="space-y-4">
-      <SearchForm key={params.toString()} initial={{ from, to, date, seats }} />
+      <SearchSummary key={params.toString()} values={{ from, to, date, seats }} />
 
       {!from || !to ? (
         <EmptyState title={t("title")} text={t("start")} />
       ) : (
         <>
           <div className="flex flex-wrap items-end gap-3">
-            <h1 className="mr-auto text-lg font-semibold">
+            <h1 className="w-full text-2xl font-bold">
               {isFetching ? "…" : t("results", { count: results.length })}
             </h1>
             <Field label={t("radius")}>
@@ -155,7 +182,7 @@ export function SearchView() {
           </div>
 
           {showFilters && (
-            <div className="flex flex-wrap items-center gap-4 rounded-xl border bg-card p-4">
+            <div className="flex flex-wrap items-center gap-4 rounded-2xl bg-card p-4">
               {FILTERS.map(([key, label]) => (
                 <Checkbox
                   key={key}
@@ -190,69 +217,46 @@ export function SearchView() {
             </div>
           )}
 
-          <div role="tablist" className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1 lg:hidden">
-            {(["list", "map"] as const).map((key) => (
-              <button
-                key={key}
-                role="tab"
-                type="button"
-                aria-selected={tab === key}
-                onClick={() => setTab(key)}
-                className={cn(
-                  "rounded-md py-1.5 text-sm font-medium",
-                  tab === key && "bg-card shadow-sm",
-                )}
-              >
-                {t(key)}
-              </button>
+          <div className="space-y-3">
+            {error && <p className="text-sm text-destructive">{error.message}</p>}
+            {isFetching && !data ? <SkeletonList /> : null}
+            {data && results.length === 0 && (
+              <EmptyState
+                title={t("emptyTitle")}
+                text={t("emptyText")}
+                action={
+                  <Button
+                    disabled={saveAlert.isPending || saveAlert.isSuccess}
+                    onClick={() =>
+                      me
+                        ? saveAlert.mutate()
+                        : router.push(
+                            `/login?next=${encodeURIComponent(`/search?${params.toString()}`)}`,
+                          )
+                    }
+                  >
+                    <BellRing />
+                    {t("saveAlert")}
+                  </Button>
+                }
+              />
+            )}
+            {results.map((result) => (
+              <TripCard
+                key={result.trip.id}
+                trip={result.trip}
+                segment={result}
+                active={active?.trip.id === result.trip.id}
+                onHover={() => setSelected(result.trip.id)}
+                href={`/trips/${result.trip.id}?from=${result.fromStopIndex}&to=${result.toStopIndex}`}
+              />
             ))}
           </div>
-
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,26rem)_1fr]">
-            <div className={cn("space-y-3", tab !== "list" && "hidden lg:block")}>
-              {error && <p className="text-sm text-destructive">{error.message}</p>}
-              {isFetching && !data ? <SkeletonList /> : null}
-              {data && results.length === 0 && (
-                <EmptyState
-                  title={t("emptyTitle")}
-                  text={t("emptyText")}
-                  action={
-                    <Button
-                      disabled={saveAlert.isPending || saveAlert.isSuccess}
-                      onClick={() =>
-                        me
-                          ? saveAlert.mutate()
-                          : router.push(
-                              `/login?next=${encodeURIComponent(`/search?${params.toString()}`)}`,
-                            )
-                      }
-                    >
-                      <BellRing />
-                      {t("saveAlert")}
-                    </Button>
-                  }
-                />
-              )}
-              {results.map((result) => (
-                <TripCard
-                  key={result.trip.id}
-                  trip={result.trip}
-                  segment={result}
-                  active={active?.trip.id === result.trip.id}
-                  onHover={() => setSelected(result.trip.id)}
-                  href={`/trips/${result.trip.id}?from=${result.fromStopIndex}&to=${result.toStopIndex}`}
-                />
-              ))}
-            </div>
-            <div className={cn(tab !== "map" && "hidden lg:block")}>
-              <RideMap
-                className="h-[60dvh] lg:sticky lg:top-20 lg:h-[calc(100dvh-7rem)]"
-                routes={active ? [active.trip.routeGeometry] : []}
-                highlight={highlight}
-                markers={markers}
-              />
-            </div>
-          </div>
+          <RideMap
+            routes={active ? [active.trip.routeGeometry] : []}
+            highlight={highlight}
+            markers={markers}
+          />
         </>
       )}
     </div>

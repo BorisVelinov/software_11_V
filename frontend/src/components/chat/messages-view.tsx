@@ -60,9 +60,9 @@ function Thread({ conversation, uid }: { conversation: Conversation; uid: string
     conversation.type === "group" ? t("group") : (other(conversation, uid)?.name ?? "");
 
   return (
-    <Card className="flex h-[70dvh] flex-col gap-3">
+    <Card className="flex h-[max(20rem,calc(100dvh-16.5rem))] md:h-[calc(100dvh-8.5rem)] flex-col gap-3">
       <div className="flex items-center gap-2 border-b pb-2">
-        <Button asChild variant="ghost" size="icon" className="md:hidden">
+        <Button asChild variant="ghost" size="icon" className="@2xl:hidden">
           <Link href="/messages" aria-label={t("title")}>
             <ArrowLeft />
           </Link>
@@ -162,8 +162,8 @@ export function MessagesView() {
   const active = conversations.find((item) => item.id === selected);
 
   return (
-    <div className="grid gap-4 md:grid-cols-[18rem_1fr]">
-      <ul className={cn("space-y-2", active && "hidden md:block")}>
+    <div className="grid gap-4 @2xl:grid-cols-[18rem_1fr]">
+      <ul className={cn("space-y-2", active && "hidden @2xl:block")}>
         {conversations.map((conversation) => {
           const person = other(conversation, uid);
           const unread = conversation.unread?.[uid] ?? 0;
@@ -205,7 +205,7 @@ export function MessagesView() {
       {active ? (
         <Thread key={active.id} conversation={active} uid={uid} />
       ) : (
-        <div className="hidden md:block">
+        <div className="hidden @2xl:block">
           <EmptyState title={t("select")} />
         </div>
       )}

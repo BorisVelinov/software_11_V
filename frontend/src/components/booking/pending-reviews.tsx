@@ -93,7 +93,7 @@ export function PendingReviews() {
   if (!data?.items.length) return null;
 
   return (
-    <Card className="space-y-2 border-primary">
+    <Card className="space-y-2 ring-2 ring-primary">
       <h2 className="font-semibold">{t("pending")}</h2>
       {data.items.map((item) => (
         <div key={item.bookingId} className="flex flex-wrap items-center justify-between gap-2 text-sm">

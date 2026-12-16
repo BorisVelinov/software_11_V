@@ -60,7 +60,7 @@ function List() {
                   if (!item.read) void api(`notifications/${item.id}/read`, { method: "POST" });
                 }}
               >
-                <Card className={cn("hover:border-primary", !item.read && "border-l-4 border-l-primary")}>
+                <Card className={cn("hover:bg-muted", !item.read && "border-l-4 border-l-primary")}>
                   <p className={cn("text-sm", !item.read && "font-semibold")}>
                     {t(`types.${item.type}`, {
                       actor: String(payload.actorName ?? ""),

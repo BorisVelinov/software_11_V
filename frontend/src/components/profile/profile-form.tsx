@@ -84,7 +84,7 @@ export function ProfileForm({ me, onSaved }: { me: Me; onSaved?: () => void }) {
         <Avatar src={photo} name={me.displayName || "?"} size={72} />
         <PhotoInput uid={me.id} prefix="avatar" label={t("changePhoto")} onUploaded={setPhoto} />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 @lg:grid-cols-2">
         <Field label={t("name")} error={invalid("displayName")}>
           {(f) => <Input {...f} autoComplete="name" {...form.register("displayName")} />}
         </Field>
@@ -128,7 +128,7 @@ export function ProfileForm({ me, onSaved }: { me: Me; onSaved?: () => void }) {
           <Checkbox label={t("pets")} {...form.register("pets")} />
           <Checkbox label={t("music")} {...form.register("music")} />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 @lg:grid-cols-2">
           <Field label={t("chattiness")}>
             {(f) => (
               <Select {...f} {...form.register("chattiness")}>

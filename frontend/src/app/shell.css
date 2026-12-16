@@ -1,0 +1,397 @@
+/* Обвивката на приложението: карта, стъклена навигация и панел със съдържание. */
+
+/* ---------- Размери ---------- */
+:root {
+  --gap: 0.75rem;
+  --dock: 4.25rem;
+  --spring: cubic-bezier(0.3, 1.25, 0.4, 1);
+  --glide: cubic-bezier(0.25, 1, 0.35, 1);
+  --dock-bottom: max(var(--gap), env(safe-area-inset-bottom));
+  /* Навигацията заедно с издадения бутон. */
+  --dock-zone: calc(var(--dock-bottom) + var(--dock) + 2.5rem);
+  --sheet-top: calc(env(safe-area-inset-top) + 3.5rem);
+  --sheet-half: 60dvh;
+}
+
+/* ---------- Liquid Glass: само за плаващите контроли ---------- */
+[data-tone="dark"] {
+  --glass-fill: rgb(22 29 30 / 0.56);
+  --glass-edge: rgb(255 255 255 / 0.5);
+  --glass-edge-soft: rgb(255 255 255 / 0.1);
+  --glass-ink: #ffffff;
+  --glass-active: #8cc4ff;
+  --glass-drop: rgb(255 255 255 / 0.17);
+}
+[data-tone="light"] {
+  --glass-fill: rgb(255 255 255 / 0.68);
+  --glass-edge: rgb(255 255 255 / 0.95);
+  --glass-edge-soft: rgb(15 26 36 / 0.1);
+  --glass-ink: #14212c;
+  --glass-active: #0a55c4;
+  --glass-drop: rgb(15 26 36 / 0.09);
+}
+
+.glass {
+  border-radius: var(--radius-glass, 999px);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 10px 30px rgb(0 0 0 / 0.28),
+    0 1px 3px rgb(0 0 0 / 0.2),
+    inset 0 -8px 14px -10px rgb(255 255 255 / 0.28);
+  transition: background-color 0.35s;
+}
+/* Светлинен ръб: най-ярък горе вляво и долу вдясно, като при истинско стъкло. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--glass-edge),
+    var(--glass-edge-soft) 32%,
+    var(--glass-edge-soft) 68%,
+    var(--glass-edge)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ---------- Навигация ---------- */
+.dock {
+  position: fixed;
+  z-index: 30;
+  inset-inline: var(--gap);
+  bottom: var(--dock-bottom);
+  height: var(--dock);
+  max-width: 30rem;
+  margin-inline: auto;
+  color: var(--glass-ink);
+}
+.dock-items {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 100%;
+  padding: 5px;
+}
+.dock-drop {
+  position: absolute;
+  inset-block: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 5);
+  border-radius: 24px;
+  background: var(--glass-drop);
+  box-shadow: inset 0 1px 0 var(--glass-edge-soft);
+  transform: translateX(calc(var(--slot) * 100%));
+  transition:
+    transform 0.5s var(--spring),
+    opacity 0.2s;
+}
+.dock-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  border-radius: 24px;
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    transform 0.3s var(--spring);
+}
+.dock-link:active {
+  transform: scale(0.93);
+}
+.dock-link[aria-current] {
+  color: var(--glass-active);
+}
+.dock-fab {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  translate: -50% -48%;
+  background: #0a78f0;
+  color: #fff;
+  box-shadow:
+    0 6px 18px rgb(0 40 100 / 0.45),
+    inset 0 1px 1px rgb(255 255 255 / 0.55),
+    inset 0 -6px 10px -6px rgb(255 255 255 / 0.4);
+  transition:
+    scale 0.35s var(--spring),
+    translate 0.45s var(--spring);
+}
+.dock-fab:active {
+  scale: 0.92;
+}
+.dock-fab[aria-current] {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
+/* ---------- Контроли на картата ---------- */
+.map-controls {
+  position: fixed;
+  z-index: 10;
+  top: calc(env(safe-area-inset-top) + var(--gap));
+  right: var(--gap);
+  color: var(--glass-ink);
+  transition: opacity 0.25s;
+}
+.map-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3rem;
+  border-radius: 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+.map-button + .map-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0.75rem;
+  height: 1px;
+  background: var(--glass-drop);
+}
+
+/* ---------- Панел със съдържанието ---------- */
+.sheet {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: var(--sheet);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+  box-shadow:
+    0 -6px 40px rgb(0 0 0 / 0.22),
+    inset 0 1px 0 var(--sheet-edge);
+  transition:
+    transform 0.5s var(--glide),
+    visibility 0.5s;
+}
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+/* Бутонът, който връща прибрания панел. */
+.sheet-pill {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 3.25rem;
+  padding-inline: 1.125rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--glass-ink);
+  text-align: left;
+  transition:
+    transform 0.45s var(--spring),
+    opacity 0.2s,
+    visibility 0.45s;
+}
+
+@media (width < 48rem) {
+  .sheet {
+    inset: var(--sheet-top) 0 0;
+    border-radius: 28px 28px 0 0;
+  }
+  .sheet[data-detent="half"] {
+    --hidden: calc(100dvh - var(--sheet-top) - var(--sheet-half));
+    transform: translateY(var(--hidden));
+  }
+  .sheet[data-detent="peek"] {
+    transform: translateY(105%);
+    visibility: hidden;
+  }
+  /* Съдържанието избледнява, преди да влезе под навигацията. */
+  .sheet-body {
+    --edge: calc(100% - var(--hidden, 0px) - var(--dock-bottom) - var(--dock));
+    padding-bottom: calc(var(--hidden, 0px) + var(--dock-zone));
+    mask-image: linear-gradient(
+      #000 calc(var(--edge) - 0.75rem),
+      rgb(0 0 0 / 0.12) calc(var(--edge) + 1.25rem)
+    );
+  }
+  /* При отворен лист бутонът потъва в навигацията, за да не закрива съдържанието. */
+  .dock:not([data-detent="peek"]) .dock-fab {
+    translate: -50% 0.25rem;
+  }
+  .sheet-pill {
+    inset-inline: var(--gap);
+    bottom: calc(var(--dock-zone) + 0.25rem);
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+  .sheet-pill:not([data-detent="peek"]) {
+    transform: translateY(2rem) scale(0.96);
+    opacity: 0;
+    visibility: hidden;
+  }
+  .map-controls[data-detent="full"] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Десктоп: панелът е вляво, а същата навигация се изправя вертикално вдясно. */
+@media (width >= 48rem) {
+  :root {
+    --gap: 1rem;
+    --dock: 5.25rem;
+    --panel: 24rem;
+  }
+  .sheet {
+    inset-block: var(--gap);
+    left: var(--gap);
+    width: var(--panel);
+    border-radius: 28px;
+    box-shadow:
+      0 16px 48px rgb(0 0 0 / 0.3),
+      inset 0 0 0 1px var(--sheet-edge);
+  }
+  .sheet[data-wide="true"] {
+    width: min(54rem, calc(100vw - var(--dock) - 6 * var(--gap) - 5.75rem));
+  }
+  .sheet[data-collapsed="true"] {
+    transform: translateX(calc(-100% - 2 * var(--gap)));
+    visibility: hidden;
+  }
+  .sheet-body {
+    padding-bottom: 1.25rem;
+  }
+  .sheet-pill {
+    top: var(--gap);
+    left: var(--gap);
+    width: 20rem;
+  }
+  .sheet-pill[data-collapsed="false"] {
+    transform: translateX(-2rem);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .dock {
+    inset: 50% var(--gap) auto auto;
+    width: var(--dock);
+    height: min(27rem, 100dvh - 2 * var(--gap));
+    margin: 0;
+    translate: 0 -50%;
+  }
+  .dock-items {
+    grid-template: repeat(5, 1fr) / 1fr;
+  }
+  .dock-drop {
+    inset: 5px 5px auto;
+    width: auto;
+    height: calc((100% - 10px) / 5);
+    transform: translateY(calc(var(--slot) * 100%));
+  }
+  .dock-fab {
+    top: 50%;
+    left: 0;
+    translate: -48% -50%;
+  }
+  .map-controls {
+    right: calc(var(--gap) + (var(--dock) - 3.25rem) / 2);
+  }
+}
+/* Ниски прозорци: контролите минават отляво на вертикалната навигация. */
+@media (width >= 48rem) and (height < 62rem) {
+  .map-controls {
+    right: calc(var(--dock) + 2 * var(--gap));
+  }
+}
+@media (width >= 80rem) {
+  :root {
+    --panel: 27rem;
+  }
+}
+
+/* ---------- Маркери: умалени пътни табели ---------- */
+.sign {
+  border-radius: 8px;
+  background: #0a5bd0;
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 2px #0a5bd0,
+    inset 0 0 0 3.5px #fff;
+}
+.sign-pin {
+  padding: 7px 11px 6px;
+  font-family: var(--font-condensed);
+  font-size: 1.0625rem;
+  line-height: 1.1;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.5));
+}
+.sign-pin small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.sign-pin::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-top-color: #0a5bd0;
+  border-bottom: 0;
+}
+.sign-pin:hover,
+.sign-pin:focus-visible {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass,
+  .sheet {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .sheet {
+    background: var(--background);
+  }
+  [data-tone="dark"] .glass {
+    background: #161d1e;
+  }
+  [data-tone="light"] .glass {
+    background: #fff;
+  }
+}

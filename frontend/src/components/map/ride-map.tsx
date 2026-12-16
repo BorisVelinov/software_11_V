@@ -1,18 +1,20 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { useEffect, useRef } from "react";
 
-import { Skeleton } from "@/components/ui/misc";
+import { mapStore, type RideMapProps } from "./map-store";
 
-import type { RideMapProps } from "./ride-map-inner";
+export type { MapMarker, MapPin, RideMapProps } from "./map-store";
 
-export type { MapMarker, RideMapProps } from "./ride-map-inner";
-
-const Inner = dynamic(() => import("./ride-map-inner"), {
-  ssr: false,
-  loading: () => <Skeleton className="h-full min-h-64 w-full" />,
-});
-
+/** Показва данните на екрана върху постоянната карта (MapStage). Не рисува нищо на място. */
 export function RideMap(props: RideMapProps) {
-  return <Inner {...props} />;
+  const owner = useRef({});
+  useEffect(() => {
+    mapStore.publish(owner.current, props);
+  });
+  useEffect(() => {
+    const id = owner.current;
+    return () => mapStore.release(id);
+  }, []);
+  return null;
 }

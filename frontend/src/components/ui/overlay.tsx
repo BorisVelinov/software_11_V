@@ -23,7 +23,7 @@ export function Dialog({ open, onOpenChange, title, description, children }: Dia
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50" />
         <DialogPrimitive.Content
           {...(description ? {} : { "aria-describedby": undefined })}
-          className="fixed top-1/2 left-1/2 z-50 max-h-[90dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 space-y-4 overflow-y-auto rounded-xl border bg-card p-5 shadow-xl"
+          className="fixed top-1/2 left-1/2 z-50 max-h-[90dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 @container space-y-4 overflow-y-auto rounded-3xl border bg-card p-5 shadow-xl"
         >
           <div className="pr-8">
             <DialogPrimitive.Title className="text-lg font-semibold">{title}</DialogPrimitive.Title>
@@ -36,7 +36,7 @@ export function Dialog({ open, onOpenChange, title, description, children }: Dia
           {children}
           <DialogPrimitive.Close
             aria-label={t("close")}
-            className="absolute top-3 right-3 rounded p-1 hover:bg-muted"
+            className="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-muted hover:bg-border"
           >
             <X className="size-4" />
           </DialogPrimitive.Close>
@@ -51,7 +51,7 @@ export const Tabs = TabsPrimitive.Root;
 export function TabsList({ className, ...props }: ComponentProps<typeof TabsPrimitive.List>) {
   return (
     <TabsPrimitive.List
-      className={cn("inline-flex flex-wrap gap-1 rounded-lg bg-muted p-1", className)}
+      className={cn("inline-flex flex-wrap gap-1 rounded-full bg-muted p-1", className)}
       {...props}
     />
   );
@@ -64,7 +64,7 @@ export function TabsTrigger({
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "rounded-md px-3 py-1.5 text-sm font-medium data-[state=active]:bg-card data-[state=active]:shadow-sm",
+        "min-h-9 rounded-full px-4 py-1.5 font-medium data-[state=active]:bg-card data-[state=active]:shadow-sm",
         className,
       )}
       {...props}

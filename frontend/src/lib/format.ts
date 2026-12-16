@@ -48,6 +48,11 @@ export function formatPrice(cents: number): string {
   return euro.format(cents / 100);
 }
 
+/** За табелите на картата: без стотинки, когато цената е кръгла. */
+export function formatPriceShort(cents: number): string {
+  return cents % 100 ? formatPrice(cents) : `${cents / 100} €`;
+}
+
 export function formatDuration(minutes: number): string {
   const hours = Math.floor(minutes / 60);
   const rest = Math.round(minutes % 60);

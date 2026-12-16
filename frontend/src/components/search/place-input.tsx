@@ -80,7 +80,7 @@ export function PlaceInput({ label, value, onChange, error }: Props) {
   }
 
   return (
-    <div className="relative space-y-1">
+    <div data-wide className="relative space-y-1">
       <label htmlFor={id} className="block text-sm font-medium">
         {label}
       </label>
@@ -128,7 +128,7 @@ export function PlaceInput({ label, value, onChange, error }: Props) {
         <ul
           id={`${id}-list`}
           role="listbox"
-          className="absolute z-30 max-h-64 w-full overflow-y-auto rounded-lg border bg-card shadow-lg"
+          className="absolute z-30 max-h-64 w-full overflow-y-auto rounded-xl border bg-card shadow-lg"
         >
           {results.length === 0 && (
             <li className="px-3 py-2 text-sm text-muted-foreground">{t("noSuggestions")}</li>

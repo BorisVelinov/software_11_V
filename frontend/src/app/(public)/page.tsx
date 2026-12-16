@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-import { RideMap } from "@/components/map/ride-map";
 import { SearchForm } from "@/components/search/search-form";
 import { UpcomingBoard } from "@/components/trip/upcoming-board";
 import { Card } from "@/components/ui/misc";
@@ -26,51 +25,47 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="space-y-10">
-      <section className="space-y-4">
-        <div className="space-y-1">
-          <h1 className="text-3xl font-bold sm:text-4xl">{t("title")}</h1>
-          <p className="text-muted-foreground">{t("subtitle")}</p>
-        </div>
+    <div className="space-y-7">
+      <section className="space-y-3">
+        <h1 className="text-2xl font-bold text-balance">{t("title")}</h1>
         <SearchForm />
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">{t("upcoming")}</h2>
-        <UpcomingBoard initial={upcoming?.trips ?? []} />
-      </section>
+      <UpcomingBoard initial={upcoming?.trips ?? []} />
 
       {popular && popular.routes.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold">{t("popular")}</h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className="text-xl font-bold">{t("popular")}</h2>
+          <Card className="divide-y overflow-hidden p-0">
             {popular.routes.map((route) => {
               const key = `${route.originCity}-${route.destinationCity}`;
               const href = routeHref(route.originCity, route.destinationCity);
-              const card = (
-                <Card className="h-full hover:border-primary">
-                  <p className="font-semibold">
-                    {route.originCity} – {route.destinationCity}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {t("trips", { count: route.trips })} ·{" "}
+              const row = (
+                <span className="flex min-h-14 items-center justify-between gap-3 px-4 py-2">
+                  <span>
+                    <span className="block font-semibold">
+                      {route.originCity} – {route.destinationCity}
+                    </span>
+                    <span className="text-sm text-muted-foreground">
+                      {t("trips", { count: route.trips })}
+                    </span>
+                  </span>
+                  <span className="font-semibold whitespace-nowrap">
                     {t("fromPrice", { price: formatPrice(route.minPriceCents) })}
-                  </p>
-                </Card>
+                  </span>
+                </span>
               );
               return href ? (
-                <Link key={key} href={href}>
-                  {card}
+                <Link key={key} href={href} className="block hover:bg-muted">
+                  {row}
                 </Link>
               ) : (
-                <div key={key}>{card}</div>
+                <div key={key}>{row}</div>
               );
             })}
-          </div>
+          </Card>
         </section>
       )}
-
-      <RideMap className="h-96" />
     </div>
   );
 }

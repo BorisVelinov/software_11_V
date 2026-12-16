@@ -27,7 +27,7 @@ export function SearchForm({ initial = emptySearch }: { initial?: SearchValues }
         setSubmitted(true);
         if (values.from && values.to) router.push(searchHref(values));
       }}
-      className="grid gap-3 rounded-xl border bg-card p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-[1fr_1fr_11rem_7rem_auto] lg:items-start"
+      className="grid grid-cols-[3fr_2fr] gap-3 rounded-2xl bg-card p-4 *:data-wide:col-span-2"
     >
       <PlaceInput
         label={t("from")}
@@ -67,7 +67,7 @@ export function SearchForm({ initial = emptySearch }: { initial?: SearchValues }
           </Select>
         )}
       </Field>
-      <Button type="submit" size="lg" className="lg:mt-6 lg:h-10">
+      <Button type="submit" size="lg" data-wide>
         <Search />
         {t("submit")}
       </Button>

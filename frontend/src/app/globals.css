@@ -1,40 +1,47 @@
 @import "tailwindcss";
+@import "./shell.css" layer(components);
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Основните цветове се сменят само тук. */
+/* Основните цветове се сменят само тук. Синьото е от пътните табели. */
 :root {
-  --background: #f7f9f9;
-  --foreground: #102a2a;
+  --background: #edf0f3;
+  --foreground: #0f1a24;
   --card: #ffffff;
-  --muted: #eef2f2;
-  --muted-foreground: #4b6262;
-  --border: #d7e0e0;
-  --input: #b9c8c8;
-  --primary: #0f766e;
+  --muted: #e2e7ec;
+  --muted-foreground: #4d5c69;
+  --border: #d3dae1;
+  --input: #bcc7d1;
+  --primary: #0a5bd0;
   --primary-foreground: #ffffff;
   --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
-  --ring: #0d9488;
+  --ring: #0a84ff;
+  --sheet: rgb(237 240 243 / 0.86);
+  --sheet-edge: rgb(255 255 255 / 0.85);
 }
 
 .dark {
-  --background: #0b1414;
-  --foreground: #e6f1f0;
-  --card: #122020;
-  --muted: #1a2b2b;
-  --muted-foreground: #9fb8b6;
-  --border: #274040;
-  --input: #3a5757;
-  --primary: #2dd4bf;
-  --primary-foreground: #05201d;
+  --background: #11181e;
+  --foreground: #eef3f7;
+  --card: #1d262e;
+  --muted: #2a353f;
+  --muted-foreground: #a5b4c1;
+  --border: #33404b;
+  --input: #465561;
+  --primary: #6bb1ff;
+  --primary-foreground: #04182e;
   --destructive: #f87171;
   --destructive-foreground: #2b0707;
-  --ring: #2dd4bf;
+  --ring: #6bb1ff;
+  --sheet: rgb(17 24 30 / 0.84);
+  --sheet-edge: rgb(255 255 255 / 0.2);
   color-scheme: dark;
 }
 
 @theme inline {
+  --font-sans: var(--font-sofia), system-ui, sans-serif;
+  --font-condensed: var(--font-sofia-condensed), var(--font-sofia), sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -53,6 +60,12 @@
   * {
     border-color: var(--border);
   }
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
   body {
     background: var(--background);
     color: var(--foreground);
@@ -65,4 +78,28 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* Извън слоевете, за да надделее над стиловете на MapLibre. */
+.maplibregl-map {
+  font-family: inherit;
+}
+/* Заменен е с бутон в стъклените контроли. */
+.maplibregl-ctrl-geolocate {
+  display: none !important;
+}
+.maplibregl-ctrl-top-left {
+  top: env(safe-area-inset-top);
+  max-width: calc(100% - 5rem);
+}
+@media (width >= 48rem) {
+  .maplibregl-ctrl-top-left {
+    inset: auto calc(var(--dock) + 1.5 * var(--gap)) 0.25rem auto;
+    max-width: 24rem;
+  }
+}
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  background-color: rgb(255 255 255 / 0.82);
+  font-size: 10px;
+  line-height: 1.35;
 }
