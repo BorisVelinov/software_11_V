@@ -54,7 +54,7 @@ function lensMap(width: number, height: number, radius: number): string {
 }
 
 /** Само Chromium изпълнява SVG филтър в backdrop-filter; Safari го приема, но не рисува нищо. */
-function canRefract(): boolean {
+export function canRefract(): boolean {
   const { userAgentData } = navigator as {
     userAgentData?: { brands: { brand: string }[] };
   };

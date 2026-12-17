@@ -7,10 +7,10 @@ import type { CSSProperties } from "react";
 
 import { useUnread } from "@/hooks/use-unread";
 
-import { Glass } from "./glass";
+import { DockGlass } from "./dock-glass";
 import { defaultDetent, sectionOf, useIsMobile, useShell, type Section } from "./shell-context";
 
-/** Средната клетка е празна: там стои големият бутон за публикуване. */
+/** Средната клетка е празна: над нея, на горния ръб, стои кръглият бутон за публикуване. */
 const SLOTS: Record<Section, number> = { map: 0, trips: 1, new: 2, messages: 3, account: 4 };
 
 function Count({ value }: { value: number }) {
@@ -58,7 +58,7 @@ export function Dock() {
 
   return (
     <nav aria-label={t("main")} data-detent={detent} className="dock">
-      <Glass radius={29} />
+      <DockGlass />
       <div className="dock-items">
         <span
           aria-hidden
@@ -78,7 +78,7 @@ export function Dock() {
         aria-current={section === "new" ? "page" : undefined}
         className="dock-fab"
       >
-        <Plus aria-hidden className="size-8" strokeWidth={2.4} />
+        <Plus aria-hidden className="size-9" strokeWidth={2.4} />
       </Link>
     </nav>
   );

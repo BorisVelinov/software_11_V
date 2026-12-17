@@ -7,8 +7,8 @@
   --spring: cubic-bezier(0.3, 1.25, 0.4, 1);
   --glide: cubic-bezier(0.25, 1, 0.35, 1);
   --dock-bottom: max(var(--gap), env(safe-area-inset-bottom));
-  /* Навигацията заедно с издадения бутон. */
-  --dock-zone: calc(var(--dock-bottom) + var(--dock) + 2.5rem);
+  /* Навигацията заедно с издадения бутон и полудъгата му. */
+  --dock-zone: calc(var(--dock-bottom) + var(--dock) + 2.75rem);
   --sheet-top: calc(env(safe-area-inset-top) + 3.5rem);
   --sheet-half: 60dvh;
 }
@@ -116,26 +116,26 @@
 .dock-link[aria-current] {
   color: var(--glass-active);
 }
+/* Кръглият бутон за публикуване: центърът му лежи точно на горния ръб на лентата. */
 .dock-fab {
+  --fab: 4rem;
   position: absolute;
   z-index: 1;
   top: 0;
   left: 50%;
   display: grid;
   place-items: center;
-  width: 3.75rem;
-  height: 3.75rem;
+  width: var(--fab);
+  height: var(--fab);
   border-radius: 50%;
-  translate: -50% -48%;
+  translate: -50% -50%;
   background: #0a78f0;
   color: #fff;
   box-shadow:
-    0 6px 18px rgb(0 40 100 / 0.45),
+    0 4px 12px rgb(0 40 100 / 0.4),
     inset 0 1px 1px rgb(255 255 255 / 0.55),
     inset 0 -6px 10px -6px rgb(255 255 255 / 0.4);
-  transition:
-    scale 0.35s var(--spring),
-    translate 0.45s var(--spring);
+  transition: scale 0.35s var(--spring);
 }
 .dock-fab:active {
   scale: 0.92;
@@ -143,6 +143,39 @@
 .dock-fab[aria-current] {
   outline: 3px solid #fff;
   outline-offset: -6px;
+}
+/*
+ * Стъклото на навигацията е една форма заедно с издутината около бутона (виж dock-glass.tsx):
+ * маските идват от една и съща рисунка, затова пълнежът, ръбът и сянката нямат шевове.
+ */
+.liquid {
+  position: absolute;
+  inset: -44px;
+  pointer-events: none;
+}
+.liquid > span {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.liquid-shadow {
+  background: #000;
+}
+.liquid-fill {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  transition: background-color 0.35s;
+}
+.liquid-rim {
+  background: var(--glass-edge);
+}
+/* Докато формата се изчисли, лентата се показва като обикновено заоблено стъкло. */
+.liquid:not([data-ready]) > .liquid-fill {
+  clip-path: inset(44px round 29px);
 }
 
 /* ---------- Контроли на картата ---------- */
@@ -237,10 +270,6 @@
       rgb(0 0 0 / 0.12) calc(var(--edge) + 1.25rem)
     );
   }
-  /* При отворен лист бутонът потъва в навигацията, за да не закрива съдържанието. */
-  .dock:not([data-detent="peek"]) .dock-fab {
-    translate: -50% 0.25rem;
-  }
   .sheet-pill {
     inset-inline: var(--gap);
     bottom: calc(var(--dock-zone) + 0.25rem);
@@ -311,10 +340,10 @@
     height: calc((100% - 10px) / 5);
     transform: translateY(calc(var(--slot) * 100%));
   }
+  /* Вертикално бутонът минава на левия ръб; формата на стъклото следва сама. */
   .dock-fab {
     top: 50%;
     left: 0;
-    translate: -48% -50%;
   }
   .map-controls {
     right: calc(var(--gap) + (var(--dock) - 3.25rem) / 2);
@@ -381,9 +410,16 @@
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .glass,
+  .liquid-fill,
   .sheet {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+  }
+  [data-tone="dark"] .liquid-fill {
+    background: #161d1e;
+  }
+  [data-tone="light"] .liquid-fill {
+    background: #fff;
   }
   .sheet {
     background: var(--background);
