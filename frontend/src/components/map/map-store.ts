@@ -26,6 +26,8 @@ export interface RideMapProps {
   highlight?: LngLat[];
   markers?: MapMarker[];
   pins?: MapPin[];
+  /** Камерата показва цялата страна, вместо да се приближава до данните. */
+  overview?: boolean;
   onMapClick?: (point: { lat: number; lng: number }) => void;
   onRouteSelect?: (index: number) => void;
 }

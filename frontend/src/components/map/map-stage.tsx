@@ -115,7 +115,7 @@ function addLayers(map: MaplibreMap) {
 function visiblePadding(covered: boolean): PaddingOptions {
   const { innerWidth: width, innerHeight: height } = window;
   if (width < 768) {
-    return { top: 80, left: 36, right: 64, bottom: covered ? height * 0.6 + 24 : 200 };
+    return { top: 80, left: 20, right: 28, bottom: covered ? height * 0.6 + 24 : 200 };
   }
   const panel = document.querySelector<HTMLElement>(".sheet")?.offsetWidth ?? 384;
   const left = covered ? Math.min(panel, width * 0.45) + 64 : 64;
@@ -216,7 +216,7 @@ export default function MapStage() {
     if (mapRef.current) applyStyle(mapRef.current, mapStyle);
   }, [mapStyle]);
 
-  const { routes, active = 0, highlight, markers, pins } = props;
+  const { routes, active = 0, highlight, markers, pins, overview } = props;
   const dataKey = JSON.stringify([routes, active, highlight, markers, pins]);
 
   useEffect(() => {
@@ -254,19 +254,23 @@ export default function MapStage() {
       ...lines.flatMap((line) => line.coordinates),
       ...[...dots, ...signs].map((item): LngLat => [item.lng, item.lat]),
     ];
-    const fitKey = points.length
-      ? JSON.stringify([current.routes, dots.length, signs.length])
-      : "";
+    const fitKey = current.overview
+      ? "overview"
+      : points.length
+        ? JSON.stringify([current.routes, dots.length, signs.length])
+        : "";
     if (fitKey && fitKey !== fitted.current) {
-      const bounds = points.reduce(
-        (box, point) => box.extend(point),
-        new maplibregl.LngLatBounds(points[0], points[0]),
-      );
+      const bounds = current.overview
+        ? new maplibregl.LngLatBounds(BULGARIA_BOUNDS)
+        : points.reduce(
+            (box, point) => box.extend(point),
+            new maplibregl.LngLatBounds(points[0], points[0]),
+          );
       framed.current = bounds;
       fit(map, bounds, covered.current);
     }
     fitted.current = fitKey;
-  }, [dataKey, active, styleVersion]);
+  }, [dataKey, active, overview, styleVersion]);
 
   // Панелът закри или откри част от картата: маршрутът се намества в свободното място.
   useEffect(() => {

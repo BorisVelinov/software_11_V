@@ -21,7 +21,8 @@ type Trip = Schemas["Trip"];
 const fullPrice = (trip: Trip) => trip.segmentPrices[`0-${trip.stops.length - 1}`] ?? 0;
 
 /**
- * Предстоящите пътувания: маршрути и табели с цени на картата и списък в панела.
+ * Предстоящите пътувания: табели с цени на картата и списък в панела. Маршрут се чертае
+ * само за посоченото в списъка пътуване или за избраната от табела дестинация.
  * Обновява се в реално време от Supabase; първоначално идва от сървъра.
  */
 export function UpcomingBoard({ initial }: { initial: Trip[] }) {
@@ -67,14 +68,16 @@ export function UpcomingBoard({ initial }: { initial: Trip[] }) {
   });
   const filter = destination && groups.has(destination) ? destination : null;
   const shown = filter ? groups.get(filter)! : trips;
+  const drawn = filter ? shown : trips.filter((trip) => trip.id === hovered);
 
   return (
     <section className="space-y-3">
       <RideMap
-        routes={trips.map((trip) => trip.routeGeometry)}
-        active={trips.findIndex((trip) => trip.id === hovered)}
+        overview
+        routes={drawn.map((trip) => trip.routeGeometry)}
+        active={drawn.findIndex((trip) => trip.id === hovered)}
         pins={pins}
-        onRouteSelect={(index) => router.push(`/trips/${trips[index]!.id}`)}
+        onRouteSelect={(index) => router.push(`/trips/${drawn[index]!.id}`)}
       />
       <div className="flex min-h-9 items-center justify-between gap-2">
         <h2 className="text-xl font-bold">
@@ -88,7 +91,11 @@ export function UpcomingBoard({ initial }: { initial: Trip[] }) {
         )}
       </div>
       {trips.length ? (
-        <div className="grid gap-3">
+        <div
+          className="grid gap-3"
+          onMouseLeave={() => setHovered(null)}
+          onBlur={() => setHovered(null)}
+        >
           {shown.map((trip) => (
             <TripCard key={trip.id} trip={trip} onHover={() => setHovered(trip.id)} />
           ))}
