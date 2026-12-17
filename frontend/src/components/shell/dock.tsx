@@ -29,6 +29,8 @@ export function Dock() {
   const mobile = useIsMobile();
   const unread = useUnread();
   const section = sectionOf(path);
+  // На телефон панелите излизат отдолу: докато има отворен, бутонът се прибира в лентата.
+  const sunk = mobile && detent !== "peek";
 
   // Повторно натискане на текущия раздел показва или прибира панела му.
   function toggle() {
@@ -57,8 +59,13 @@ export function Dock() {
   );
 
   return (
-    <nav aria-label={t("main")} data-detent={detent} className="dock">
-      <DockGlass />
+    <nav
+      aria-label={t("main")}
+      data-detent={detent}
+      data-sunk={sunk ? "" : undefined}
+      className="dock"
+    >
+      <DockGlass sunk={sunk} />
       <div className="dock-items">
         <span
           aria-hidden
