@@ -14,21 +14,28 @@
 }
 
 /* ---------- Liquid Glass: само за плаващите контроли ---------- */
-[data-tone="dark"] {
+/* Следва темата на приложението, а не стила на картата под него. */
+:root {
+  --glass-fill: rgb(255 255 255 / 0.78);
+  --glass-solid: #ffffff;
+  --glass-edge: rgb(255 255 255 / 0.95);
+  --glass-edge-soft: rgb(15 26 36 / 0.1);
+  --glass-ink: #14212c;
+  --glass-active: #0a55c4;
+  --glass-drop: rgb(15 26 36 / 0.09);
+}
+.dark {
   --glass-fill: rgb(22 29 30 / 0.56);
+  --glass-solid: #161d1e;
   --glass-edge: rgb(255 255 255 / 0.5);
   --glass-edge-soft: rgb(255 255 255 / 0.1);
   --glass-ink: #ffffff;
   --glass-active: #8cc4ff;
   --glass-drop: rgb(255 255 255 / 0.17);
 }
-[data-tone="light"] {
-  --glass-fill: rgb(255 255 255 / 0.68);
-  --glass-edge: rgb(255 255 255 / 0.95);
-  --glass-edge-soft: rgb(15 26 36 / 0.1);
-  --glass-ink: #14212c;
-  --glass-active: #0a55c4;
-  --glass-drop: rgb(15 26 36 / 0.09);
+/* Тъмно стъкло върху светлата карта с улици: по-плътно, за да се чете белият текст. */
+.dark [data-map="streets"] {
+  --glass-fill: rgb(22 29 30 / 0.78);
 }
 
 .glass {
@@ -438,19 +445,11 @@
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  [data-tone="dark"] .liquid-fill {
-    background: #161d1e;
-  }
-  [data-tone="light"] .liquid-fill {
-    background: #fff;
+  .glass,
+  .liquid-fill {
+    background: var(--glass-solid);
   }
   .sheet {
     background: var(--background);
-  }
-  [data-tone="dark"] .glass {
-    background: #161d1e;
-  }
-  [data-tone="light"] .glass {
-    background: #fff;
   }
 }

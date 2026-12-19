@@ -305,8 +305,6 @@ export default function MapStage() {
         role="group"
         aria-label={t("controls")}
         data-detent={detent}
-        // Контролите винаги са над картата, дори когато навигацията е над отворения лист.
-        data-tone={mapStyle === "streets" ? "light" : "dark"}
         className="map-controls"
       >
         <Glass radius={26} />
