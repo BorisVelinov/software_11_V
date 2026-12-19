@@ -9,13 +9,12 @@ export interface MapMarker {
   label?: string;
 }
 
-/** Табела с цена, която може да се натисне. */
+/** Табела с цената на отвореното пътуване. */
 export interface MapPin {
   lat: number;
   lng: number;
   title: string;
   text: string;
-  onSelect: () => void;
 }
 
 export interface RideMapProps {

@@ -15,7 +15,6 @@ import { EmptyState, SkeletonList } from "@/components/ui/misc";
 import { useMe } from "@/hooks/use-me";
 import { api, type Schemas } from "@/lib/api-client";
 import { formatDate } from "@/lib/format";
-import { decodePolyline, sliceLine } from "@/lib/geo";
 
 import type { PlaceValue } from "./place-input";
 import { SearchForm } from "./search-form";
@@ -79,7 +78,6 @@ export function SearchView() {
   const { data: me } = useMe();
   const [filters, setFilters] = useState<Filters>({ sort: "departure" });
   const [showFilters, setShowFilters] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
 
   const from = readPlace(params, "from");
   const to = readPlace(params, "to");
@@ -118,15 +116,9 @@ export function SearchView() {
   });
 
   const results = data?.results ?? [];
-  const active = results.find((r) => r.trip.id === selected) ?? results[0];
   const markers: MapMarker[] = [];
   if (from) markers.push({ ...from, kind: "pickup", label: from.name });
   if (to) markers.push({ ...to, kind: "dropoff", label: to.name });
-  const highlight =
-    active && from && to
-      ? sliceLine(decodePolyline(active.trip.routeGeometry), [from.lng, from.lat], [to.lng, to.lat])
-      : [];
-
   const set = (patch: Partial<Filters>) => setFilters((current) => ({ ...current, ...patch }));
 
   return (
@@ -246,17 +238,12 @@ export function SearchView() {
                 key={result.trip.id}
                 trip={result.trip}
                 segment={result}
-                active={active?.trip.id === result.trip.id}
-                onHover={() => setSelected(result.trip.id)}
                 href={`/trips/${result.trip.id}?from=${result.fromStopIndex}&to=${result.toStopIndex}`}
               />
             ))}
           </div>
-          <RideMap
-            routes={active ? [active.trip.routeGeometry] : []}
-            highlight={highlight}
-            markers={markers}
-          />
+          {/* Само търсените места: маршрут и цена има едва след отваряне на пътуване. */}
+          <RideMap markers={markers} />
         </>
       )}
     </div>

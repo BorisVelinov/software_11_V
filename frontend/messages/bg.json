@@ -164,9 +164,7 @@
     "fromPrice": "от {price}",
     "trips": "{count, plural, one {# пътуване} other {# пътувания}}",
     "empty": "Все още няма предстоящи пътувания.",
-    "emptyAction": "Публикувайте първото",
-    "toCity": "До {city}",
-    "showAll": "Покажи всички"
+    "emptyAction": "Публикувайте първото"
   },
   "search": {
     "title": "Търсене на пътуване",

@@ -7,7 +7,6 @@ import { useTranslations } from "next-intl";
 import { Avatar, Badge, Card, Stars } from "@/components/ui/misc";
 import type { Schemas } from "@/lib/api-client";
 import { formatDate, formatPrice, formatTime } from "@/lib/format";
-import { cn } from "@/lib/utils";
 
 type Trip = Schemas["Trip"];
 
@@ -42,11 +41,9 @@ interface Props {
   href?: string;
   /** Данни за участъка на пътника (от търсенето). */
   segment?: Schemas["SearchResult"];
-  active?: boolean;
-  onHover?: () => void;
 }
 
-export function TripCard({ trip, href, segment, active, onHover }: Props) {
+export function TripCard({ trip, href, segment }: Props) {
   const t = useTranslations("search");
   const common = useTranslations("common");
   const tripT = useTranslations("trip");
@@ -59,18 +56,8 @@ export function TripCard({ trip, href, segment, active, onHover }: Props) {
   const driver = trip.driverSnapshot;
 
   return (
-    <Link
-      href={href ?? `/trips/${trip.id}`}
-      className="block rounded-2xl"
-      onFocus={onHover}
-      onMouseEnter={onHover}
-    >
-      <Card
-        className={cn(
-          "space-y-3 transition-shadow hover:ring-2 hover:ring-primary",
-          active && "ring-2 ring-primary",
-        )}
-      >
+    <Link href={href ?? `/trips/${trip.id}`} className="block rounded-2xl">
+      <Card className="space-y-3 transition-shadow hover:ring-2 hover:ring-primary">
         {/* Като ред от табло на гара: часовете са най-едри, а между тях е пътят. */}
         <div className="flex items-center gap-3">
           <div className="flex flex-1 items-center gap-2 font-condensed text-3xl leading-none font-bold tabular-nums">

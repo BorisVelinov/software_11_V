@@ -13,7 +13,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 
 import { Glass } from "@/components/shell/glass";
-import { useShell } from "@/components/shell/shell-context";
+import { useIsMobile, useShell } from "@/components/shell/shell-context";
 import { BULGARIA_BOUNDS } from "@/config/app";
 import { decodePolyline, type LngLat } from "@/lib/geo";
 
@@ -63,18 +63,14 @@ function markerElement({ kind, label }: MapMarker) {
   return element;
 }
 
-function pinElement(pin: MapPin, select: () => void) {
-  const element = document.createElement("button");
-  element.type = "button";
+function pinElement(pin: MapPin) {
+  const element = document.createElement("div");
+  element.setAttribute("role", "img");
   element.className = "sign sign-pin";
   element.setAttribute("aria-label", `${pin.title}, ${pin.text}`);
   const title = document.createElement("small");
   title.textContent = pin.title;
   element.append(title, pin.text);
-  element.addEventListener("click", (event) => {
-    event.stopPropagation();
-    select();
-  });
   return element;
 }
 
@@ -119,7 +115,8 @@ function visiblePadding(covered: boolean): PaddingOptions {
   }
   const panel = document.querySelector<HTMLElement>(".sheet")?.offsetWidth ?? 384;
   const left = covered ? Math.min(panel, width * 0.45) + 64 : 64;
-  return { top: 72, bottom: 56, right: width < 1100 ? 150 : 230, left };
+  // Горе са контролите, вдясно навигацията: и табелата с цената трябва да се събере.
+  return { top: 150, bottom: 56, right: 190, left };
 }
 
 function fit(map: MaplibreMap, bounds: maplibregl.LngLatBounds, covered: boolean) {
@@ -130,6 +127,7 @@ function fit(map: MaplibreMap, bounds: maplibregl.LngLatBounds, covered: boolean
 export default function MapStage() {
   const t = useTranslations("map");
   const { detent, collapsed, mapStyle, setMapStyle } = useShell();
+  const mobile = useIsMobile();
   const props = useSyncExternalStore(mapStore.subscribe, mapStore.get, () => EMPTY_MAP);
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MaplibreMap | null>(null);
@@ -240,11 +238,12 @@ export default function MapStage() {
       ...dots.map((item) =>
         new maplibregl.Marker({ element: markerElement(item) }).setLngLat([item.lng, item.lat]),
       ),
-      ...signs.map((pin, index) =>
+      ...signs.map((pin) =>
         new maplibregl.Marker({
-          element: pinElement(pin, () => latest.current.pins?.[index]?.onSelect()),
+          element: pinElement(pin),
           anchor: "bottom",
-          offset: [0, -7],
+          // Над точката на спирката, а не върху нея.
+          offset: [0, -18],
         }).setLngLat([pin.lng, pin.lat]),
       ),
     ];
@@ -328,8 +327,8 @@ export default function MapStage() {
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
             <DropdownMenu.Content
-              side="left"
-              align="start"
+              side={mobile ? "left" : "bottom"}
+              align={mobile ? "start" : "center"}
               sideOffset={10}
               className="z-40 min-w-44 rounded-2xl border bg-card p-1.5 text-foreground shadow-2xl"
             >

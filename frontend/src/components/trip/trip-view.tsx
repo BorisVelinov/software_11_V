@@ -17,7 +17,7 @@ import { Avatar, Badge, Card, EmptyState, SkeletonList, Stars } from "@/componen
 import { Dialog } from "@/components/ui/overlay";
 import { useMe } from "@/hooks/use-me";
 import { api, type Schemas } from "@/lib/api-client";
-import { addMinutes, formatDateTime, formatDuration, formatKm, formatPrice, formatTime } from "@/lib/format";
+import { addMinutes, formatDateTime, formatDuration, formatKm, formatPrice, formatPriceShort, formatTime } from "@/lib/format";
 import { decodePolyline, sliceLine } from "@/lib/geo";
 
 import { PreferenceIcons } from "./trip-card";
@@ -153,7 +153,19 @@ export function TripView({ tripId }: { tripId: string }) {
         </p>
       </header>
 
-      <RideMap routes={[trip.routeGeometry]} highlight={highlight} markers={markers} />
+      <RideMap
+        routes={[trip.routeGeometry]}
+        highlight={highlight}
+        markers={markers}
+        pins={[
+          {
+            lat: trip.stops[to]!.lat,
+            lng: trip.stops[to]!.lng,
+            title: trip.stops[to]!.city,
+            text: formatPriceShort(booking?.priceCents ?? price),
+          },
+        ]}
+      />
 
       <Card className="space-y-3">
         <h2 className="font-semibold">{t("segment")}</h2>

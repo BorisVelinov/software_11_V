@@ -310,7 +310,8 @@
       inset 0 0 0 1px var(--sheet-edge);
   }
   .sheet[data-wide="true"] {
-    width: min(54rem, calc(100vw - var(--dock) - 6 * var(--gap) - 5.75rem));
+    /* Вдясно остава място за контролите на картата и бутона за прибиране. */
+    width: min(54rem, calc(100vw - 23.5rem));
   }
   .sheet[data-collapsed="true"] {
     transform: translateX(calc(-100% - 2 * var(--gap)));
@@ -351,14 +352,34 @@
     top: 50%;
     left: 0;
   }
+}
+/* Контролите лягат хоризонтално над навигацията и делят десния ѝ ръб. */
+@media (width >= 64rem), (width >= 48rem) and (height >= 38rem) {
   .map-controls {
-    right: calc(var(--gap) + (var(--dock) - 3.25rem) / 2);
+    display: flex;
+  }
+  .map-button {
+    height: 3.25rem;
+  }
+  .map-button + .map-button::before {
+    inset: 0.875rem auto 0.875rem 0;
+    width: 1px;
+    height: auto;
   }
 }
-/* Ниски прозорци: контролите минават отляво на вертикалната навигация. */
-@media (width >= 48rem) and (height < 62rem) {
+/* В нисък прозорец над навигацията няма място и контролите минават вляво от нея. */
+@media (width >= 64rem) and (height < 38rem) {
   .map-controls {
     right: calc(var(--dock) + 2 * var(--gap));
+  }
+  .sheet[data-wide="true"] {
+    width: min(54rem, calc(100vw - 30rem));
+  }
+}
+/* Нисък и тесен: остават вертикални, вляво и от издутината около бутона. */
+@media (48rem <= width < 64rem) and (height < 38rem) {
+  .map-controls {
+    right: calc(var(--dock) + 2 * var(--gap) + 2.5rem);
   }
 }
 @media (width >= 80rem) {
@@ -400,10 +421,6 @@
   border: 7px solid transparent;
   border-top-color: #0a5bd0;
   border-bottom: 0;
-}
-.sign-pin:hover,
-.sign-pin:focus-visible {
-  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
