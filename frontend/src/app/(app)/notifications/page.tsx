@@ -61,20 +61,18 @@ function List() {
                   if (!item.read) void api(`notifications/${item.id}/read`, { method: "POST" });
                 }}
               >
-                <Card className="flex items-center gap-3 hover:bg-muted">
-                  <div className="min-w-0 flex-1">
-                    <p className={cn("text-sm", !item.read && "font-semibold")}>
-                      {t(`types.${item.type}`, {
-                        actor: String(payload.actorName ?? ""),
-                        route: `${String(payload.originCity ?? "")} → ${String(payload.destinationCity ?? "")}`,
-                        when: payload.departureAt ? formatDateTime(String(payload.departureAt)) : "",
-                        price: formatPrice(Number(payload.priceCents ?? 0)),
-                      })}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{formatDateTime(item.createdAt)}</p>
-                  </div>
+                <Card className="relative pr-8 hover:bg-muted">
+                  <p className={cn("text-sm", !item.read && "font-semibold")}>
+                    {t(`types.${item.type}`, {
+                      actor: String(payload.actorName ?? ""),
+                      route: `${String(payload.originCity ?? "")} → ${String(payload.destinationCity ?? "")}`,
+                      when: payload.departureAt ? formatDateTime(String(payload.departureAt)) : "",
+                      price: formatPrice(Number(payload.priceCents ?? 0)),
+                    })}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{formatDateTime(item.createdAt)}</p>
                   {!item.read && (
-                    <span className="relative size-2.5 shrink-0 rounded-full bg-[#d11a2a]">
+                    <span className="absolute top-3 right-3 size-2.5 rounded-full bg-[#d11a2a]">
                       <span className="sr-only">{t("unread")}</span>
                     </span>
                   )}
