@@ -409,6 +409,7 @@
   "notifications": {
     "title": "Известия",
     "empty": "Нямате известия.",
+    "unread": "Непрочетено",
     "readAll": "Маркирай всички като прочетени",
     "types": {
       "booking_requested": "{actor} иска място за {route}.",
